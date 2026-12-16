@@ -1,19 +1,20 @@
 const root=document.documentElement
-try{root.classList.toggle('light',localStorage.getItem('yan-theme')==='light')}catch{}
+try{root.classList.toggle('dark',localStorage.getItem('yan-theme')==='dark')}catch{}
 const $=selector=>document.querySelector(selector)
 document.addEventListener('DOMContentLoaded',()=>{
   const theme=$('#theme')
   theme.hidden=false
-  theme.setAttribute('aria-pressed',root.classList.contains('light'))
+  theme.setAttribute('aria-pressed',root.classList.contains('dark'))
   theme.onclick=()=>{
-    const light=root.classList.toggle('light')
-    theme.setAttribute('aria-pressed',light)
-    try{localStorage.setItem('yan-theme',light?'light':'dark')}catch{}
+    const dark=root.classList.toggle('dark')
+    theme.setAttribute('aria-pressed',dark)
+    try{localStorage.setItem('yan-theme',dark?'dark':'light')}catch{}
   }
   if($('.art canvas')) installation($('.art canvas'))
   if($('.gallery')) gallery()
+  if($('.timeline')) timeline()
   if(location.pathname.endsWith('/archive.html')){
-    const path={'思考':'research','创造':'create','经历':'essays','热爱':'studies','随笔':'essays','研究':'research','探索':'research'}
+    const path={'思考':'research','创造':'create','经历':'life','热爱':'taste','人生':'life','品味':'taste','随笔':'life','研究':'research','探索':'research'}
     let route
     try{route=path[decodeURIComponent(location.hash.slice(1))]}catch{}
     location.replace((routesafe(route)?route:'index')+'.html')
@@ -85,28 +86,26 @@ function render(canvas,t,yaw,pitch,twist,count,form=0,crop=-1){
 function installation(canvas){
   const motion=matchMedia('(prefers-reduced-motion: reduce)')
   let running=!motion.matches,visible=true,frame,last=0,t=0,yaw=0,pitch=0
-  let grip=null,target=0,form=0
+  let grip=null
   const pause=$('#pause'),twist=$('#twist'),density=$('#density')
-  const draw=()=>render(canvas,t,yaw,pitch,twist?twist.value/60:1,density?+density.value:138,form)
+  const draw=()=>render(canvas,t,yaw,pitch,twist?twist.value/60:1,density?+density.value:138)
   function tick(now){
     if(now-last>=32){
       if(running&&!grip)t+=Math.min(60,now-last)*.00065
       last=now
-      form+=(target-form)*.09
-      if(Math.abs(target-form)<.002)form=target
       draw()
     }
-    if((running&&!grip)||form!==target)frame=requestAnimationFrame(tick)
+    if(running&&!grip)frame=requestAnimationFrame(tick)
   }
   function sync(){
     cancelAnimationFrame(frame)
-    if(visible&&!document.hidden&&((running&&!grip)||form!==target))frame=requestAnimationFrame(tick)
+    if(visible&&!document.hidden&&(running&&!grip))frame=requestAnimationFrame(tick)
     pause.classList.toggle('paused',!running)
     pause.setAttribute('aria-label',running?'暂停流动':'播放流动')
   }
   $('.transport').hidden=false
   pause.onclick=()=>{running=!running;sync()}
-  motion.onchange=()=>{running=!motion.matches;form=target;draw();sync()}
+  motion.onchange=()=>{running=!motion.matches;draw();sync()}
   new ResizeObserver(()=>{size(canvas);draw()}).observe(canvas)
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(canvas)
   document.addEventListener('visibilitychange',sync)
@@ -128,15 +127,6 @@ function installation(canvas){
     pitch+=e.key==='ArrowUp'?-.15:e.key==='ArrowDown'?.15:0
     draw()
   }
-  document.querySelectorAll('.portal').forEach(link=>{
-    const shift=value=>{
-      target=value
-      if(!running||motion.matches){form=target;draw()}
-      sync()
-    }
-    link.onmouseenter=link.onfocus=()=>shift(+link.dataset.form)
-    link.onmouseleave=link.onblur=()=>shift(0)
-  })
   if(twist){
     $('.tools').hidden=false
     for(const input of [twist,density])input.oninput=()=>{
@@ -184,4 +174,105 @@ function gallery(){
   new ResizeObserver(()=>{
     if(dialog.open)print(dialog.querySelector('canvas'),active)
   }).observe(dialog)
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  const zoom=$('.zoom')
+  if(!zoom)return
+  for(const button of document.querySelectorAll('button[data-view]')){
+    button.onclick=()=>{
+      zoom.querySelector('span').dataset.view=button.dataset.view
+      zoom.setAttribute('aria-label',button.getAttribute('aria-label')||button.textContent)
+      zoom.showModal()
+    }
+  }
+  zoom.onclick=()=>zoom.close()
+})
+
+// Position dates on a daily scale, compressing long pauses between entries.
+function timeline(){
+  const ruler=$('.ruler'),ticks=$('.ticks'),readout=$('.ruler output')
+  const groups=[...document.querySelectorAll('[data-day]')].reverse()
+  const days=groups.map(g=>Date.parse(g.dataset.day)/86400000)
+  const positions=[0],last=days.length-1
+  for(let i=1;i<=last;i++)positions.push(positions[i-1]+Math.min(6,days[i]-days[i-1]))
+  const iso=day=>new Date(day*86400000).toISOString().slice(0,10)
+  const buttons=document.querySelectorAll('.timeline-tools button')
+  let index=last,grip=null,unit
+  const nearest=x=>positions.reduce((a,b,i)=>Math.abs(b-x)<Math.abs(positions[a]-x)?i:a,0)
+  $('.scrubber').hidden=false
+  function dateAt(x){
+    const next=positions.findIndex(p=>p>=x)
+    if(next<=0)return next===0?days[0]+x:days[last]+x-positions[last]
+    const fraction=(x-positions[next-1])/(positions[next]-positions[next-1])
+    return Math.round(days[next-1]+fraction*(days[next]-days[next-1]))
+  }
+  function paint(x){
+    const center=Math.round(x),radius=Math.ceil(ruler.clientWidth/(2*unit))+1
+    const fragment=document.createDocumentFragment()
+    for(let n=center-radius;n<=center+radius;n++){
+      const tick=document.createElement('span')
+      tick.style.left=(n-center)*unit+'px'
+      const record=positions.includes(n)
+      if(record)tick.className='record'
+      if(n%3===0&&Math.abs(n-x)*unit<ruler.clientWidth/2-22&&n!==center)tick.textContent=iso(dateAt(n)).slice(5).replace('-','.')
+      fragment.append(tick)
+    }
+    ticks.replaceChildren(fragment)
+    ticks.style.transform='translateX('+((center-x)*unit)+'px)'
+    readout.textContent=iso(dateAt(center)).replaceAll('-','.')
+  }
+  function select(i){
+    index=Math.min(last,Math.max(0,i))
+    groups.forEach((g,j)=>g.hidden=j!==index)
+    buttons[0].disabled=index===0
+    buttons[1].disabled=index===last
+    ruler.setAttribute('aria-valuenow',index+1)
+    ruler.setAttribute('aria-valuetext',groups[index].dataset.day)
+    paint(positions[index])
+  }
+  function resize(){
+    unit=Math.max(38,Math.min(65,ruler.clientWidth/19))
+    select(index)
+  }
+  resize()
+  new ResizeObserver(resize).observe(ruler)
+  for(const button of buttons){
+    button.hidden=!last
+    button.onclick=()=>select(index+Number(button.dataset.step))
+  }
+  ruler.onkeydown=e=>{
+    const keys={ArrowLeft:index-1,ArrowRight:index+1,Home:0,End:last}
+    if(Object.hasOwn(keys,e.key)){e.preventDefault();select(keys[e.key])}
+  }
+  ruler.onpointerdown=e=>{
+    if(e.button!==0||grip)return
+    grip={id:e.pointerId,start:e.clientX,index,x:positions[index]}
+    ruler.setPointerCapture(e.pointerId)
+  }
+  ruler.onpointermove=e=>{
+    if(grip?.id!==e.pointerId)return
+    const delta=(grip.start-e.clientX)/unit
+    const x=Math.max(-5,Math.min(positions[last]+5,positions[grip.index]+delta))
+    grip.x=x
+    const next=nearest(x)
+    if(next!==index)select(next)
+    paint(x)
+  }
+  ruler.onpointerup=e=>{
+    if(grip?.id!==e.pointerId)return
+    if(Math.abs(e.clientX-grip.start)<5){
+      const offset=e.clientX-ruler.getBoundingClientRect().left-ruler.clientWidth/2
+      index=nearest(positions[grip.index]+offset/unit)
+    }
+    const delta=(positions[index]-grip.x)*unit
+    grip=null
+    select(index)
+    if(delta&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+      ticks.animate([{transform:'translateX('+delta+'px)'},{transform:'translateX(0)'}],{duration:240,easing:'ease-out'})
+  }
+  ruler.onlostpointercapture=e=>{
+    if(grip?.id!==e.pointerId)return
+    select(grip.index)
+    grip=null
+  }
 }
