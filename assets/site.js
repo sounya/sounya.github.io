@@ -14,6 +14,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   if($('.gallery')) gallery()
   if($('.timeline')) timeline()
   if($('.flow-water')) flow()
+  if($('.station-rail')) stationRail()
+  if($('.ledger-art')) ledgerArt()
   if(location.pathname.endsWith('/archive.html')){
     const path={'思考':'research','创造':'create','经历':'life','热爱':'taste','人生':'life','品味':'taste','随笔':'life','研究':'research','探索':'research'}
     let route
@@ -366,4 +368,32 @@ function flow(){
   })
   resize();progress()
   if(progress()>0)schedule()
+}
+
+// Inside pages carry the same gauge as the hero, fixed in the right margin.
+function stationRail(){
+  let queued=false
+  const update=()=>{
+    queued=false
+    const max=document.documentElement.scrollHeight-innerHeight
+    const p=max>0?Math.min(1,Math.max(0,scrollY/max)):0
+    document.documentElement.style.setProperty('--rail-progress',p.toFixed(4))
+  }
+  addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(update)}},{passive:true})
+  addEventListener('resize',update)
+  update()
+}
+
+// The ledger shows still shapes for the two entries that have no cover.
+function ledgerArt(){
+  for(const canvas of document.querySelectorAll('.ledger-art')){
+    const studies=canvas.dataset.art==='studies'
+    const draw=()=>{
+      if(!canvas.clientWidth)return
+      size(canvas)
+      render(canvas,0,0.2,0.1,1,120,0,studies?0:-1)
+    }
+    new ResizeObserver(draw).observe(canvas)
+    draw()
+  }
 }
