@@ -16,6 +16,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   if($('.flow-water')) flow()
   if($('.station-rail')) stationRail()
   if($('.ledger-art')) ledgerArt()
+  if($('.ledger-row, .next-observation')) revealRows()
+  if($('.essay-toc')) tocSpy()
   if(location.pathname.endsWith('/archive.html')){
     const path={'思考':'research','创造':'create','经历':'life','热爱':'taste','人生':'life','品味':'taste','随笔':'life','研究':'research','探索':'research'}
     let route
@@ -287,24 +289,61 @@ function flow(){
   if(!hero||!canvas)return
   const ctx=canvas.getContext('2d');if(!ctx)return
   const motion=matchMedia('(prefers-reduced-motion: reduce)')
+  const wide=matchMedia('(min-width:741px)')
   const clamp=n=>Math.max(0,Math.min(1,n))
-  let w=0,h=0,raf=0,visible=true,ripples=[],last=0
+  const hash=n=>{const x=Math.sin(n)*43758.5453;return x-Math.floor(x)}
+  let w=0,h=0,raf=0,visible=true,ripples=[],last=0,lastFrame=0,seeds=[]
   function resize(){
     const d=Math.min(devicePixelRatio,2)
     w=hero.clientWidth;h=hero.clientHeight
     canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)
     ctx.setTransform(d,0,0,d,0,0)
+    const n=Math.round(Math.min(160,Math.max(26,w/9)))
+    seeds=Array.from({length:n},(_,i)=>({
+      x:hash(i*7.17+1)*w,
+      y:(.26+.74*hash(i*11.31+4))*h,
+      phase:hash(i*3.13+8)*6.283,
+      speed:.45+hash(i*13.7)*.9,
+      len:5+hash(i*2.71)*17
+    }))
   }
   function progress(){
-    const p=h?clamp(window.scrollY/h):0
+    if(motion.matches){hero.style.setProperty('--flow-progress','0');return 0}
+    let p
+    const stage=hero.closest('.hero-stage')
+    if(stage&&wide.matches){
+      const top=parseFloat(getComputedStyle(hero).top)||0
+      const stageTop=window.scrollY+stage.getBoundingClientRect().top
+      const start=stageTop+(parseFloat(getComputedStyle(hero).marginTop)||0)-top
+      const end=stageTop+stage.offsetHeight-top-hero.offsetHeight
+      p=end>start+1?clamp((window.scrollY-start)/(end-start)):0
+    }else{
+      p=h?clamp(window.scrollY/h):0
+    }
     hero.style.setProperty('--flow-progress',p.toFixed(3))
     return p
   }
   function paint(now){
     raf=0
-    ctx.clearRect(0,0,w,h)
     if(motion.matches||!visible||document.hidden)return
+    if(now-lastFrame<32){raf=requestAnimationFrame(paint);return}
+    lastFrame=now
+    ctx.clearRect(0,0,w,h)
     const p=progress()
+    const t=now/1000
+    // A quiet field of glints drifts across the water surface.
+    for(const s of seeds){
+      const x=(s.x+t*s.speed*11)%w
+      const y=s.y+Math.sin(t*.25+s.phase)*4
+      const ang=Math.sin(x/w*5.2+t*.3+s.phase)+Math.cos(y/h*4.4-t*.22+s.phase*.6)
+      const len=s.len*(.55+.45*Math.sin(t*.33+s.phase))
+      ctx.strokeStyle='rgba(236,244,229,'+(.28*(1-p*.5)*(.55+.45*Math.sin(t*.55+s.phase))).toFixed(3)+')'
+      ctx.lineWidth=.8
+      ctx.beginPath()
+      ctx.moveTo(x,y)
+      ctx.lineTo(x+Math.cos(ang)*len,y+Math.sin(ang)*len*.42)
+      ctx.stroke()
+    }
     ripples=ripples.filter(r=>now-r.t<1800)
     for(const r of ripples){
       const age=(now-r.t)/1800
@@ -331,7 +370,7 @@ function flow(){
         ctx.stroke()
       }
     }
-    if(ripples.length)raf=requestAnimationFrame(paint)
+    raf=requestAnimationFrame(paint)
   }
   function schedule(){
     if(raf||motion.matches||!visible||document.hidden)return
@@ -356,7 +395,7 @@ function flow(){
   hero.addEventListener('pointerleave',reset)
   window.addEventListener('scroll',()=>{progress();schedule()},{passive:true})
   new ResizeObserver(()=>{resize();progress();schedule()}).observe(hero)
-  new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(!visible){cancelAnimationFrame(raf);raf=0;ripples=[]}}).observe(hero)
+  new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(!visible){cancelAnimationFrame(raf);raf=0;ripples=[]}else schedule()}).observe(hero)
   motion.addEventListener('change',()=>{
     reset();ripples=[];cancelAnimationFrame(raf);raf=0
     if(motion.matches)ctx.clearRect(0,0,w,h)
@@ -366,8 +405,7 @@ function flow(){
     if(document.hidden){cancelAnimationFrame(raf);raf=0;ripples=[]}
     else schedule()
   })
-  resize();progress()
-  if(progress()>0)schedule()
+  resize();progress();schedule()
 }
 
 // Inside pages carry the same gauge as the hero, fixed in the right margin.
@@ -396,4 +434,45 @@ function ledgerArt(){
     new ResizeObserver(draw).observe(canvas)
     draw()
   }
+}
+
+// Small entrance choreography for records; content is visible without JS.
+function revealRows(){
+  if(!('IntersectionObserver' in window))return
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+  const items=[...document.querySelectorAll('.ledger-row, .next-observation')]
+  if(!items.length)return
+  items.forEach((item,i)=>item.style.setProperty('--reveal-i',i%6))
+  root.classList.add('reveal')
+  const io=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(!entry.isIntersecting)continue
+      entry.target.classList.add('in')
+      io.unobserve(entry.target)
+    }
+  },{rootMargin:'0px 0px -8% 0px',threshold:.08})
+  items.forEach(item=>io.observe(item))
+}
+
+// The essay index follows the section being read.
+function tocSpy(){
+  const links=[...document.querySelectorAll('.essay-toc a')]
+  if(!links.length)return
+  let queued=false
+  const update=()=>{
+    queued=false
+    const y=scrollY+innerHeight*.28
+    let current=links[0]
+    for(const a of links){
+      const target=document.getElementById(a.hash.slice(1))
+      if(target&&target.getBoundingClientRect().top+scrollY<=y)current=a
+    }
+    for(const a of links){
+      if(a===current)a.setAttribute('aria-current','true')
+      else a.removeAttribute('aria-current')
+    }
+  }
+  addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(update)}},{passive:true})
+  addEventListener('resize',update)
+  update()
 }

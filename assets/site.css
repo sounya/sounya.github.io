@@ -167,7 +167,9 @@ footer,.older,aside{margin-top:44px}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:360ms;animation-timing-function:cubic-bezier(.22,.7,.25,1)}
 ::view-transition-group(flow-egret){animation-duration:520ms;animation-timing-function:cubic-bezier(.22,.7,.25,1)}
 ::view-transition-group(flow-research),::view-transition-group(flow-create),::view-transition-group(flow-taste),::view-transition-group(flow-life){animation-duration:440ms;animation-timing-function:cubic-bezier(.22,.7,.25,1)}
+::view-transition-group(station-gauge){animation-duration:520ms;animation-timing-function:cubic-bezier(.22,.7,.25,1)}
 header{view-transition-name:flow-header}
+.home .hero .gauge{view-transition-name:station-gauge}
 .home .cover img{view-transition-name:flow-egret}
 .exhibit .enlarge{view-transition-name:flow-egret}
 /* Each column's first object carries over from the home composition. */
@@ -181,7 +183,7 @@ header{view-transition-name:flow-header}
 .home .hero h1{font-size:clamp(44px,7.4vw,112px);max-width:12em;line-height:.98;text-shadow:0 2px 30px #101d1b80;margin:0 0 .24em}
 .home .hero p{color:#f0eee5;letter-spacing:.13em}
 .home .cover{position:absolute;inset:0;overflow:hidden;display:block;margin:0}
-.home .cover img{height:100%;width:100%;aspect-ratio:auto;object-position:center;transform:translate(var(--flow-x,0px),var(--flow-y,0px)) scale(1.055);transition:transform .65s cubic-bezier(.2,.7,.2,1);translate:var(--flow-drift,0px) 0;animation:flow-flight 19s ease-in-out infinite alternate}
+.home .cover img{height:100%;width:100%;aspect-ratio:auto;object-position:center;transform:translate(var(--flow-x,0px),var(--flow-y,0px)) scale(calc(1.055 + var(--flow-progress,0) * .055));transition:transform .65s cubic-bezier(.2,.7,.2,1);translate:var(--flow-drift,0px) 0;animation:flow-flight 19s ease-in-out infinite alternate}
 @keyframes flow-flight{from{translate:-9px 0}to{translate:9px 0}}
 .home .cover:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#101c19a6,transparent 85%),linear-gradient(0deg,#101c19b0,transparent 65%);pointer-events:none}
 .home .cover span{z-index:1;bottom:22px;right:24px}
@@ -322,7 +324,7 @@ header nav a::before{counter-increment:nav;content:counter(nav,decimal-leading-z
 /* The gauge rail repeats the hero instrument on every inside page. */
 .station-rail{display:none}
 @media(min-width:1200px){
-  .station-rail{display:block;position:fixed;right:14px;top:118px;bottom:30px;width:40px;z-index:4;pointer-events:none;color:var(--dim);view-transition-name:station-rail}
+  .station-rail{display:block;position:fixed;right:14px;top:118px;bottom:30px;width:40px;z-index:4;pointer-events:none;color:var(--dim);view-transition-name:station-gauge}
   .rail-name{position:absolute;left:50%;top:0;transform:translateX(-50%);writing-mode:vertical-rl;font-size:8px;letter-spacing:.18em;white-space:nowrap}
   .rail-scale{position:absolute;left:0;right:0;top:52px;width:100%;height:calc(100% - 68px);opacity:.95}
   .rail-axis{fill:none;stroke:var(--line);stroke-width:.8}
@@ -387,4 +389,79 @@ header nav a::before{counter-increment:nav;content:counter(nav,decimal-leading-z
   .reading.essay .prose{font-size:17.5px;line-height:1.95}
   .reading.essay .prose h2{font-size:22px;margin-top:2.1em}
   .reading.essay .prose>p:first-child{margin-bottom:16px}
+}
+
+/* FINISH: the opening is one scroll stage. The page stays scrollable;
+   the title, waterline and light move at their own pace while it is pinned. */
+.hero-stage{display:flow-root}
+.home .hero h1 .line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.home .hero h1 .line>span{display:block;animation:flow-line 1.25s cubic-bezier(.16,1,.3,1) both}
+.home .hero h1 .line:nth-child(2)>span{animation-delay:.12s}
+@keyframes flow-line{from{transform:translateY(112%)}to{transform:translateY(0)}}
+.home .hero>.gauge{animation:flow-rise .95s cubic-bezier(.16,1,.3,1) .35s both}
+@keyframes flow-rise{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+.home .hero>div{opacity:calc(1 - var(--flow-progress,0) * 1.05);transform:translateY(calc(var(--flow-progress,0) * -68px))}
+.home .hero .flow-scroll{opacity:calc(1 - var(--flow-progress,0) * 1.8)}
+.home .hero .gauge-level{top:calc(63% - var(--flow-progress,0) * 52%)}
+.home .cover img{filter:brightness(calc(1 - var(--flow-progress,0) * .2)) saturate(calc(1 - var(--flow-progress,0) * .25));transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .4s ease}
+@media(min-width:741px){.home .cover img{object-position:60% 50%}}
+.flow-scroll:after{transform-origin:left;animation:flow-cue 2.4s ease-in-out infinite}
+@keyframes flow-cue{0%,100%{transform:scaleX(.35);opacity:.45}50%{transform:scaleX(1);opacity:1}}
+@media(min-width:741px){
+  .hero-stage{position:relative;height:calc(100vh + 55vh);height:calc(100svh + 55svh)}
+  .home .hero{position:sticky;top:8vh;top:8svh;height:84vh;height:84svh;min-height:460px;max-height:760px;margin:24px 0 0}
+  .home .hero-stage+.ledger{margin-top:48px}
+  .home .hero .flow-scroll{left:50%;right:auto;top:auto;bottom:24px;transform:translateX(-50%)}
+}
+@media(min-width:741px) and (prefers-reduced-motion:reduce){
+  .hero-stage{height:auto}
+  .home .hero{position:relative;top:auto;height:auto;max-height:none;min-height:clamp(460px,65vh,760px);margin:24px 0 64px}
+  .home .hero-stage+.ledger{margin-top:8px}
+  .home .hero .flow-scroll{left:auto;right:24px;top:24px;bottom:auto;transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .home .hero>div{opacity:1;transform:none}
+  .home .hero .flow-scroll{transform:none}
+  .home .hero .line>span,.home .hero>.gauge{animation:none}
+  .flow-scroll:after{animation:none}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+/* Micro-feedback: a drawn rule under nav links, a hairline on ledger hover. */
+header nav a{position:relative}
+header nav a:after{content:"";position:absolute;left:0;right:0;bottom:5px;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+header nav a:hover:after,header nav a[aria-current]:after{transform:scaleX(1)}
+.ledger-link{position:relative}
+.ledger-link:before{content:"";position:absolute;left:-14px;top:18px;bottom:18px;width:1px;background:var(--accent);transform:scaleY(0);transform-origin:top;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.ledger-link:hover:before{transform:scaleY(1)}
+.ledger-link:hover .ledger-no{color:var(--accent)}
+.ledger-link .instrument-icon{transition:color .3s,translate .45s cubic-bezier(.16,1,.3,1)}
+.ledger-link:hover .instrument-icon{translate:0 -2px}
+.ledger-link:focus-visible{outline-offset:3px}
+
+/* Reveal rows when they enter the page, only when JS has taken charge. */
+.reveal .ledger-row{opacity:0;translate:0 16px;transition:opacity .8s cubic-bezier(.16,1,.3,1),translate .8s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--reveal-i,0) * 55ms)}
+.reveal .ledger-row.in{opacity:1;translate:0 0}
+.reveal .next-observation{opacity:0;translate:0 16px;transition:opacity .8s cubic-bezier(.16,1,.3,1),translate .8s cubic-bezier(.16,1,.3,1)}
+.reveal .next-observation.in{opacity:1;translate:0 0}
+
+/* The active section in the long-essay index. */
+.essay-toc a[aria-current="true"]{color:var(--accent)}
+.essay-toc a[aria-current="true"] .toc-no{opacity:1}
+.essay-toc .toc-no{opacity:.45}
+.essay-toc a:hover .toc-no{opacity:1}
+
+/* End of an observation: a large, quiet door to the next one. */
+.next-observation{display:block;position:relative;margin-top:72px;padding:30px 0 34px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.next-kicker{display:block;font:10px var(--mono);letter-spacing:.16em;color:var(--dim);margin-bottom:14px}
+.next-title{display:block;font:400 clamp(28px,4.2vw,60px)/1.2 var(--serif);letter-spacing:-.025em;max-width:18em;text-wrap:balance;transition:color .25s}
+.next-meta{display:block;margin-top:16px;font:10px var(--mono);letter-spacing:.1em;color:var(--dim)}
+.next-arrow{position:absolute;right:0;bottom:24px;color:var(--accent);font:300 clamp(30px,4vw,56px)/1 var(--serif);transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.next-observation:hover .next-title{color:var(--accent)}
+.next-observation:hover .next-arrow{transform:translateX(10px)}
+.prose h2{scroll-margin-top:24px}
+@media(max-width:740px){
+  .next-observation{margin-top:48px;padding:22px 0 26px}
+  .next-title{font-size:30px;padding-right:44px}
+  .next-arrow{font-size:30px;bottom:26px}
 }
