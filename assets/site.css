@@ -265,9 +265,9 @@ header{view-transition-name:flow-header}
 }
 
 /* STATION: whole-site art direction. Survey sheet, measuring rail, ledger. */
-:root{--bg:#eeeDE3;--ink:#14231d;--dim:#5a665d;--line:#b6c0b3;--accent:#d94a22;--serif:"Bodoni 72","Didot","Times New Roman","Songti SC","Noto Serif CJK SC",serif;--mono:"SF Mono",ui-monospace,Menlo,"Courier New","PingFang SC",monospace;--rule:rgba(70,90,80,.12)}
-.dark{--bg:#0c1714;--ink:#ecebe1;--dim:#a7b3a9;--line:#33433b;--accent:#ff7955;--rule:rgba(220,235,225,.055)}
-body{background-color:var(--bg);background-image:repeating-linear-gradient(to bottom,transparent 0 calc(48px - 1px),var(--rule) calc(48px - 1px) 48px)}
+:root{--bg:#eeeDE3;--ink:#14231d;--dim:#5a665d;--line:#b6c0b3;--accent:#d94a22;--serif:"Bodoni 72","Didot","Times New Roman","Songti SC","Noto Serif CJK SC",serif;--mono:"SF Mono",ui-monospace,Menlo,"Courier New","PingFang SC",monospace}
+.dark{--bg:#0c1714;--ink:#ecebe1;--dim:#a7b3a9;--line:#33433b;--accent:#ff7955}
+body{background-color:var(--bg)}
 ::selection{background:var(--accent);color:var(--bg)}
 h1,h2,h3{font-weight:400;letter-spacing:-.012em}
 .brand{letter-spacing:-.025em}
@@ -301,6 +301,9 @@ header nav a::before{counter-increment:nav;content:counter(nav,decimal-leading-z
 .ledger-thumb{width:100%;aspect-ratio:1.62;overflow:hidden;border:1px solid var(--line);background:#15241f}
 .ledger-thumb img,.ledger-thumb canvas{width:100%;height:100%;object-fit:cover;display:block}
 .ledger-thumb img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.ledger-plate{display:flex;flex-direction:column;justify-content:space-between;padding:12px 13px 11px;background:#14231d;color:#f2f0e6}
+.ledger-plate .plate-word{font:400 clamp(24px,2.2vw,32px)/1 var(--serif);letter-spacing:-.02em}
+.ledger-plate .plate-sub{font:9px var(--mono);letter-spacing:.08em;color:#c9d0c5}
 .ledger-link:hover .ledger-thumb img{transform:scale(1.04)}
 .ledger-link:hover .ledger-title{color:var(--accent)}
 .ledger-note{margin-top:16px;font-size:11px;letter-spacing:.08em;color:var(--dim)}
@@ -349,4 +352,39 @@ header nav a::before{counter-increment:nav;content:counter(nav,decimal-leading-z
   .station-band-name{font-size:17px}
   .station-band-space{display:none}
   header nav a::before{display:none}
+}
+
+/* Long-form essay: a responsive reading measure with a sticky section index. */
+.reading.essay{display:grid;grid-template-columns:clamp(150px,14vw,190px) minmax(0,1fr);column-gap:clamp(40px,5vw,72px);align-items:start}
+.reading.essay>.essay-col{min-width:0}
+.reading.essay .essay-toc{display:block;position:sticky;top:24px;align-self:start;border-top:1px solid var(--ink);padding-top:10px}
+.toc-kicker{display:block;font:9px var(--mono);letter-spacing:.16em;color:var(--dim);margin-bottom:8px;text-transform:uppercase}
+.essay-toc ol{list-style:none;margin:0;padding:0}
+.essay-toc li{border-top:1px solid var(--line)}
+.essay-toc li:first-child{border-top:0}
+.essay-toc a{display:flex;gap:9px;padding:6px 0;font:11px/1.5 var(--mono);letter-spacing:.01em;color:var(--dim);transition:color .2s}
+.essay-toc a:hover{color:var(--accent)}
+.essay-toc .toc-no{font-size:8px;letter-spacing:.04em;color:var(--accent);min-width:14px;padding-top:2px;flex:none}
+.reading.essay h1{font-size:clamp(36px,3.8vw,62px);line-height:1.2;letter-spacing:-.035em;margin:10px 0 18px;max-width:18em;text-wrap:balance}
+.reading.essay .meta{font-size:11px;letter-spacing:.1em}
+.reading.essay .prose{max-width:none;width:100%;font-size:clamp(17.5px,0.36vw + 15.8px,21px);line-height:2.02;letter-spacing:.005em}
+.reading.essay .prose p{margin:1.05em 0;text-align:justify}
+.reading.essay .prose h2{font-size:clamp(21px,.8vw + 13px,28px);font-weight:500;letter-spacing:.015em;line-height:1.45;margin:2.4em 0 .6em;padding-top:.8em;border-top:1px solid var(--line);text-wrap:balance}
+.reading.essay .prose h2:first-of-type{margin-top:1.65em}
+.reading.essay .prose h2::first-letter{color:var(--accent)}
+.reading.essay .prose>p:first-child{font:11px/1.8 var(--mono);letter-spacing:.08em;color:var(--dim);margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.reading.essay .prose h2:first-of-type+p::first-letter{float:left;font-size:3.35em;line-height:.86;margin:.05em .12em 0 0;color:var(--accent)}
+.reading.essay .prose ul{list-style:none;margin:1.1em 0 1.5em;padding:0}
+.reading.essay .prose li{position:relative;margin:.62em 0;padding-left:25px;line-height:1.82}
+.reading.essay .prose li::before{content:"";position:absolute;left:2px;top:.95em;width:12px;border-top:1px solid var(--accent)}
+@media(max-width:1150px){
+  .reading.essay{display:block}
+  .reading.essay .essay-toc{display:none}
+  .reading.essay .prose{max-width:48em}
+}
+@media(max-width:740px){
+  .reading.essay h1{font-size:34px;letter-spacing:-.03em}
+  .reading.essay .prose{font-size:17.5px;line-height:1.95}
+  .reading.essay .prose h2{font-size:22px;margin-top:2.1em}
+  .reading.essay .prose>p:first-child{margin-bottom:16px}
 }
