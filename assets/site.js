@@ -14,9 +14,10 @@ document.addEventListener('DOMContentLoaded',()=>{
   if($('.gallery')) gallery()
   if($('.timeline')) timeline()
   if($('.flow-water')) flow()
+  if($('.lead-stage')) leadStage()
   if($('.station-rail')) stationRail()
   if($('.ledger-art')) ledgerArt()
-  if($('.ledger-row, .next-observation')) revealRows()
+  revealPage()
   if($('.essay-toc')) tocSpy()
   if(location.pathname.endsWith('/archive.html')){
     const path={'思考':'research','创造':'create','经历':'life','热爱':'taste','人生':'life','品味':'taste','随笔':'life','研究':'research','探索':'research'}
@@ -436,13 +437,19 @@ function ledgerArt(){
   }
 }
 
-// Small entrance choreography for records; content is visible without JS.
-function revealRows(){
+// Small entrance choreography for the whole archive; content is visible without JS.
+function revealPage(){
   if(!('IntersectionObserver' in window))return
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
-  const items=[...document.querySelectorAll('.ledger-row, .next-observation')]
+  const items=[...document.querySelectorAll('.ledger-row, .next-observation, .older > *, .prose > *, .reading figure, .timeline .moment, .exhibit .triptych, .prints')]
+    .filter(item=>{
+      if(item.matches('h1'))return false
+      if(item.closest('.sr-only,dialog'))return false
+      const name=getComputedStyle(item).viewTransitionName
+      return !name||name==='none'
+    })
   if(!items.length)return
-  items.forEach((item,i)=>item.style.setProperty('--reveal-i',i%6))
+  items.forEach((item,i)=>{item.classList.add('reveal-item');item.style.setProperty('--reveal-i',i%5)})
   root.classList.add('reveal')
   const io=new IntersectionObserver(entries=>{
     for(const entry of entries){
@@ -452,6 +459,31 @@ function revealRows(){
     }
   },{rootMargin:'0px 0px -8% 0px',threshold:.08})
   items.forEach(item=>io.observe(item))
+}
+
+// The four columns repeat the opening's scroll slow-down, a little shorter.
+function leadStage(){
+  const stages=[...document.querySelectorAll('.lead-stage')]
+  if(!stages.length)return
+  const motion=matchMedia('(prefers-reduced-motion: reduce)')
+  const wide=matchMedia('(min-width:741px)')
+  const update=()=>{
+    for(const stage of stages){
+      const child=stage.firstElementChild
+      if(!child||!wide.matches||motion.matches){stage.style.setProperty('--lead-progress','0');continue}
+      const top=parseFloat(getComputedStyle(child).top)||0
+      const stageTop=scrollY+stage.getBoundingClientRect().top
+      const start=stageTop+(parseFloat(getComputedStyle(child).marginTop)||0)-top
+      const end=stageTop+stage.offsetHeight-top-child.offsetHeight
+      const p=end>start+1?Math.max(0,Math.min(1,(scrollY-start)/(end-start))):0
+      stage.style.setProperty('--lead-progress',p.toFixed(3))
+    }
+  }
+  let queued=false
+  addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;update()})}},{passive:true})
+  addEventListener('resize',update)
+  motion.addEventListener('change',update)
+  update()
 }
 
 // The essay index follows the section being read.
