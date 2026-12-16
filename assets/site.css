@@ -162,35 +162,52 @@ footer,.older,aside{margin-top:44px}
   .scrubber{margin-bottom:22px}.moment h2{margin:10px 0}
 }
 
-/* FLOW: continuous editorial space */
-@view-transition { navigation: auto; }
+/* FLOW: immersive opening. The page shares one stage; content follows below. */
+@view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:360ms;animation-timing-function:cubic-bezier(.22,.7,.25,1)}
+::view-transition-group(flow-egret){animation-duration:520ms;animation-timing-function:cubic-bezier(.22,.7,.25,1)}
+::view-transition-group(flow-research),::view-transition-group(flow-create),::view-transition-group(flow-taste),::view-transition-group(flow-life){animation-duration:440ms;animation-timing-function:cubic-bezier(.22,.7,.25,1)}
 header{view-transition-name:flow-header}
+.home .cover img{view-transition-name:flow-egret}
+.exhibit .enlarge{view-transition-name:flow-egret}
+/* Each column's first object carries over from the home composition. */
+.spread .feature.s0,.lead .feature.s0{view-transition-name:flow-research}
+.spread .art,.studio .art{view-transition-name:flow-create}
+.spread .triptych,.plate:first-of-type{view-transition-name:flow-taste}
+.spread .feature.s3,.timeline [data-day]:first-child .moment:first-child{view-transition-name:flow-life}
 :focus-visible{outline:2px solid var(--accent);outline-offset:5px}
-.home .hero{position:relative;grid-template-columns:1fr;gap:0;isolation:isolate;margin:24px 0 64px;min-height:clamp(460px,65vh,760px);overflow:hidden;background:#152723;color:#fff}
-.home .hero>div{position:relative;z-index:2;align-self:end;padding:clamp(24px,5vw,80px);pointer-events:none}
-.home .hero h1{font-size:clamp(44px,7.4vw,112px);max-width:12em;line-height:.98;text-shadow:0 2px 30px #101d1b80}
+.home .hero{position:relative;display:grid;grid-template-columns:1fr;gap:0;isolation:isolate;margin:24px 0 64px;min-height:clamp(460px,65vh,760px);overflow:hidden;background:#152723;color:#fff}
+.home .hero>div{position:relative;z-index:2;align-self:end;padding:clamp(24px,5vw,80px);pointer-events:none;transform:translateY(calc(var(--flow-progress,0) * 40px))}
+.home .hero h1{font-size:clamp(44px,7.4vw,112px);max-width:12em;line-height:.98;text-shadow:0 2px 30px #101d1b80;margin:0 0 .24em}
 .home .hero p{color:#f0eee5;letter-spacing:.13em}
 .home .cover{position:absolute;inset:0;overflow:hidden;display:block;margin:0}
-.home .cover img{height:100%;width:100%;aspect-ratio:auto;object-position:center;transform:translate(var(--flow-x,0px),var(--flow-y,0px)) scale(1.055);transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+.home .cover img{height:100%;width:100%;aspect-ratio:auto;object-position:center;transform:translate(var(--flow-x,0px),var(--flow-y,0px)) scale(1.055);transition:transform .65s cubic-bezier(.2,.7,.2,1);translate:var(--flow-drift,0px) 0;animation:flow-flight 19s ease-in-out infinite alternate}
+@keyframes flow-flight{from{translate:-9px 0}to{translate:9px 0}}
 .home .cover:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#101c19a6,transparent 85%),linear-gradient(0deg,#101c19b0,transparent 65%);pointer-events:none}
 .home .cover span{z-index:1;bottom:22px;right:24px}
 .flow-water{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.flow-scroll{position:absolute;right:24px;top:24px;z-index:2;color:white;font-size:11px;letter-spacing:.16em;pointer-events:none}
+.flow-scroll{position:absolute;right:24px;top:24px;z-index:2;color:#fff;font-size:11px;letter-spacing:.16em;pointer-events:none;opacity:calc(1 - var(--flow-progress,0))}
 .flow-scroll:after{content:"";display:inline-block;width:36px;height:1px;background:currentColor;vertical-align:middle;margin-left:10px}
 .spread section{position:relative}
 .spread .bar{transition:border-color .25s,color .25s}
-.spread .bar:after{content:"↗";font-size:20px;transition:transform .25s}
-.spread .bar:hover:after{transform:translate(3px,-3px)}
 .feature img,.plate img,.moment img,.triptych img{transition:filter .4s,opacity .4s}
 .feature:hover img,.plate:hover img,.moment:hover img{filter:saturate(1.12) contrast(1.04)}
-.flow-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:clamp(28px,5vw,76px) 0 20px;margin-bottom:32px}
-.flow-heading h1{font:normal clamp(52px,10vw,140px)/.95 var(--serif);letter-spacing:-.065em}
-.flow-heading span{font-size:clamp(15px,2vw,23px);color:var(--dim);white-space:nowrap}
-.flow-heading+*{margin-top:0}
-.flow-heading[data-space="research"] h1{letter-spacing:-.045em}
-.flow-heading[data-space="create"] h1{font-style:italic}
-.flow-heading[data-space="taste"] h1{letter-spacing:-.075em}
-.flow-heading[data-space="life"] h1{font-weight:400}
-@media(max-width:740px){.home .hero{display:grid;min-height:480px;margin:20px 0 38px}.home .hero>div{padding:24px 20px 56px}.home .hero h1{font-size:clamp(39px,9.5vw,66px)}.home .cover span{bottom:15px;right:15px}.flow-scroll{top:16px;right:16px}.flow-heading{margin-bottom:24px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.home .cover img{transform:none}.flow-water{display:none}}
+@media(min-width:741px) and (max-width:1000px){.home .cover img{object-position:66% 50%}}
+@media(max-width:740px){
+  .home .hero{display:flex;flex-direction:column;min-height:0;margin:20px 0 38px}
+  .home .hero>div{order:2;align-self:stretch;padding:22px 20px 30px}
+  .home .hero h1{font-size:clamp(39px,9.5vw,66px);margin:0 0 .3em}
+  .home .cover{position:relative;inset:auto;order:1}
+  .home .cover img{height:auto;aspect-ratio:1921/819;object-position:center;transform:none;translate:none;animation:none}
+  .home .cover:after{display:none}
+  .home .cover span{bottom:15px;right:15px}
+  .flow-scroll{top:16px;right:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .home .cover img{transform:none;translate:none;animation:none}
+  .home .hero>div{transform:none}
+  .flow-water{display:none}
+  .flow-scroll{opacity:1}
+  ::view-transition-old(root),::view-transition-new(root),::view-transition-group(flow-egret){animation:none}
+}
