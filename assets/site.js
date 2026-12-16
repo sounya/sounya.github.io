@@ -276,3 +276,43 @@ function timeline(){
     grip=null
   }
 }
+
+/* FLOW: responsive water surface and distinct editorial entrances. */
+document.addEventListener('DOMContentLoaded',()=>{
+  const names={research:['Research','研究'],create:['Create','创造'],taste:['Taste','品味'],life:['Life','人生']}
+  const key=location.pathname.split('/').pop().replace('.html','')
+  const heading=document.querySelector('main > h1.sr-only')
+  if(heading&&names[key]){
+    const section=document.createElement('div');section.className='flow-heading';section.dataset.space=key
+    heading.classList.remove('sr-only');heading.textContent=names[key][0]
+    const label=document.createElement('span');label.textContent=names[key][1]
+    heading.before(section);section.append(heading,label)
+  }
+  const hero=document.querySelector('.home .hero'),cover=hero?.querySelector('.cover')
+  if(!hero||!cover)return
+  const cue=document.createElement('span');cue.className='flow-scroll';cue.textContent='SCROLL / FLOW';hero.append(cue)
+  const canvas=document.createElement('canvas');canvas.className='flow-water';canvas.setAttribute('aria-hidden','true');hero.append(canvas)
+  const ctx=canvas.getContext('2d');if(!ctx)return
+  const motion=matchMedia('(prefers-reduced-motion: reduce)')
+  let w=0,h=0,raf=0,visible=true,ripples=[],last=0
+  function resize(){const d=Math.min(devicePixelRatio,2);w=hero.clientWidth;h=hero.clientHeight;canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0)}
+  function draw(now){
+    raf=0;ctx.clearRect(0,0,w,h)
+    if(motion.matches||!visible||document.hidden)return
+    const scroll=Math.max(0,Math.min(1,-hero.getBoundingClientRect().top/h))
+    ripples=ripples.filter(r=>now-r.t<1800)
+    for(const r of ripples){const age=(now-r.t)/1800;ctx.strokeStyle='rgba(238,247,230,'+(.25*(1-age))+')';ctx.lineWidth=.8;ctx.beginPath();ctx.ellipse(r.x,r.y,8+age*145,3+age*36,0,0,Math.PI*2);ctx.stroke()}
+    if(scroll>0){for(let i=0;i<24;i++){ctx.strokeStyle='rgba(232,241,225,'+(scroll*.17)+')';ctx.lineWidth=.7;ctx.beginPath();for(let x=0;x<=w;x+=12){const y=h*(.58+i*.018)+Math.sin(x/w*6+i*.23+scroll*3)*h*.06*scroll;if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.stroke()}}
+    if(ripples.length)raf=requestAnimationFrame(draw)
+  }
+  function schedule(){if(!raf&&!motion.matches&&visible&&!document.hidden)raf=requestAnimationFrame(draw)}
+  function reset(){hero.style.removeProperty('--flow-x');hero.style.removeProperty('--flow-y')}
+  hero.addEventListener('pointermove',e=>{if(motion.matches||e.pointerType==='touch')return;const b=hero.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;hero.style.setProperty('--flow-x',((x/w-.5)*-12)+'px');hero.style.setProperty('--flow-y',((y/h-.5)*-8)+'px');if(performance.now()-last>130){last=performance.now();ripples.push({x,y,t:last});schedule()}})
+  hero.addEventListener('pointerleave',reset)
+  window.addEventListener('scroll',schedule,{passive:true})
+  new ResizeObserver(()=>{resize();schedule()}).observe(hero)
+  new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)schedule();else{cancelAnimationFrame(raf);raf=0;ripples=[]}}).observe(hero)
+  motion.addEventListener('change',()=>{reset();ripples=[];ctx.clearRect(0,0,w,h);schedule()})
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;ripples=[]}else schedule()})
+  resize();schedule()
+})
