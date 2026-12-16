@@ -28,7 +28,7 @@ nav a{padding:10px 0;font-weight:500;letter-spacing:.015em}
 .hero p{font:18px var(--serif);letter-spacing:.15em;color:var(--dim)}
 .cover{position:relative}
 .cover img{aspect-ratio:2.06}
-.cover span{position:absolute;bottom:15px;right:19px;color:white;display:flex;align-items:center;font:italic 13px var(--serif);letter-spacing:.05em;text-shadow:0 1px 4px #111}
+.cover figcaption{position:absolute;bottom:15px;right:19px;color:white;display:flex;align-items:center;font:italic 13px var(--serif);letter-spacing:.05em;text-shadow:0 1px 4px #111;margin:0}
 .spread{grid-template-columns:56fr 40fr;align-items:start;gap:58px 4%}
 .spread section,.studio>*,.reading>*{min-width:0}
 .bar{padding:19px 0 23px;border-top:1px solid}
@@ -121,7 +121,7 @@ nav{order:3;width:100%;justify-content:space-between;gap:0;margin-top:11px}
 .hero{margin:34px 0 36px}
 .hero h1{font-size:10.5vw;margin:0 0 .45em}
 .hero p{font-size:15px}
-.cover{display:block;margin-top:26px}.cover span{bottom:8px;right:9px;font-size:11px}
+.cover{display:block;margin-top:26px}.cover figcaption{bottom:8px;right:9px;font-size:11px}
 .spread section{margin-bottom:44px}
 .bar{padding:14px 0 17px}.bar h2,.bar i{font-size:19px}
 .spread .feature img,.spread .art{min-height:0}
@@ -186,7 +186,7 @@ header{view-transition-name:flow-header}
 .home .cover img{height:100%;width:100%;aspect-ratio:auto;object-position:center;transform:translate(var(--flow-x,0px),var(--flow-y,0px)) scale(calc(1.055 + var(--flow-progress,0) * .055));transition:transform .65s cubic-bezier(.2,.7,.2,1);translate:var(--flow-drift,0px) 0;animation:flow-flight 19s ease-in-out infinite alternate}
 @keyframes flow-flight{from{translate:-9px 0}to{translate:9px 0}}
 .home .cover:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#101c19a6,transparent 85%),linear-gradient(0deg,#101c19b0,transparent 65%);pointer-events:none}
-.home .cover span{z-index:1;bottom:22px;right:24px}
+.home .cover figcaption{z-index:1;bottom:22px;right:24px}
 .flow-water{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .flow-scroll{position:absolute;right:24px;top:24px;z-index:2;color:#fff;font-size:11px;letter-spacing:.16em;pointer-events:none;opacity:calc(1 - var(--flow-progress,0))}
 .flow-scroll:after{content:"";display:inline-block;width:36px;height:1px;background:currentColor;vertical-align:middle;margin-left:10px}
@@ -202,7 +202,7 @@ header{view-transition-name:flow-header}
   .home .cover{position:relative;inset:auto;order:1}
   .home .cover img{height:auto;aspect-ratio:1921/819;object-position:center;transform:none;translate:none;animation:none}
   .home .cover:after{display:none}
-  .home .cover span{bottom:15px;right:15px}
+  .home .cover figcaption{bottom:15px;right:15px}
   .flow-scroll{top:16px;right:16px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -240,6 +240,12 @@ header{view-transition-name:flow-header}
 .observation-number{color:var(--ink)}
 .footer-station{font-size:11px;letter-spacing:.14em;color:var(--dim);text-align:center}
 .empty{font:20px/1.9 var(--serif);color:var(--dim);margin-top:10px}
+.empty-room{min-height:58vh;display:flex;align-items:center;gap:clamp(20px,3vw,44px);margin-top:clamp(28px,4vw,62px);border-top:1px solid var(--line)}
+.empty-room .instrument-icon{width:clamp(64px,8vw,112px);height:clamp(64px,8vw,112px);color:var(--dim);opacity:.6;flex:none}
+.empty-room p{margin:0}
+.empty-title{font:400 clamp(34px,4.4vw,68px)/1.25 var(--serif);letter-spacing:-.025em}
+.empty-note{font:14px/1.8 var(--serif);color:var(--dim);letter-spacing:.05em;margin-top:10px!important}
+@media(max-width:740px){.empty-room{min-height:52vh;align-items:flex-start;padding-top:32px}.empty-room .instrument-icon{width:52px;height:52px}.empty-title{font-size:32px}}
 
 .notfound{position:relative;max-width:760px;margin:11vh auto 0;padding-right:90px}
 .notfound-code{font:11px var(--sans);letter-spacing:.18em;color:var(--dim);margin-bottom:22px}
@@ -254,7 +260,7 @@ header{view-transition-name:flow-header}
   .gauge-scale{top:0;width:40px;height:100%}
   .gauge-level{width:40px}
   .gauge-level span{right:calc(100% + 6px);top:-13px;font-size:9px;letter-spacing:.1em}
-  .home .hero .cover span{left:15px;right:auto}
+  .home .hero .cover figcaption{left:15px;right:auto}
   .flow-scroll{left:16px;right:auto}
   .home .hero .station-meta{margin-top:18px;font-size:9px;letter-spacing:.14em}
   .spread .bar{gap:10px}
