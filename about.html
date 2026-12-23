@@ -3,11 +3,10 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>关于这个人 — Yan</title><meta name="description" content="科技产品发烧友、互联网从业者、文艺青年，可能是理想主义者。">
 <link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="assets/site.css">
-<script src="assets/site.js"></script></head><body class="inside" data-prev="archive.html" data-next="">
+</head><body class="inside">
 <a class="skip" href="#main">跳至正文</a>
-<div class="paper-eyebrow" aria-hidden="true"><span>Yan</span><span>第 004 期</span></div>
 <main id="main"><div class="paper">
-<div class="paper-topline"><span><a href="index.html">Yan</a></span><span>第 004 期</span><span>2026 年 12 月 23 日</span><span>不定期出刊</span><button hidden id="theme" aria-label="深色模式"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg></button></div>
+<div class="paper-topline"><span><a href="index.html">Yan</a></span><span>第 004 期</span><span>2026 年 12 月 23 日</span><span>不定期出刊</span></div>
 <article class="paper-about">
 <h1>关于这个人</h1>
 <p>我是 Yan。科技产品发烧友、互联网从业者、文艺青年，可能是理想主义者。</p>
@@ -16,17 +15,5 @@
 <p class="paper-archive-link"><a href="index.html">← 回头版</a></p>
 </article>
 </div></main>
-<footer><span>科技产品发烧友、互联网从业者、文艺青年，可能是理想主义者</span><span class="footer-station">STATION YAN</span><a href="about.html">关于这个人</a></footer>
-<script>
-addEventListener('scroll',()=>{document.body.classList.toggle('scrolled',scrollY>240)},{passive:true})
-const go=u=>{if(u)location.href=u}
-addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return
-  if(e.key==='ArrowLeft')go(document.body.dataset.prev)
-  if(e.key==='ArrowRight')go(document.body.dataset.next)})
-let tx=0,ty=0,tt=0
-addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;tt=Date.now()},{passive:true})
-addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty
-  if(Date.now()-tt<600&&Math.abs(dx)>70&&Math.abs(dy)<50)
-    go(dx<0?document.body.dataset.next:document.body.dataset.prev)},{passive:true})
-</script>
+<footer>科技产品发烧友、互联网从业者、文艺青年，可能是理想主义者</footer>
 </body></html>
