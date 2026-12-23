@@ -1,29 +1,37 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>如果没有人来访 — Yan</title><meta name="description" content="即使没有任何人访问这个网站，我依然愿意持续建设它。">
+<title>如果没有人来访 — YAN</title><meta name="description" content="即使没有任何人访问这个网站，我依然愿意持续建设它。">
 <link rel="icon" href="assets/mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600;700;900&display=swap">
 <link rel="stylesheet" href="assets/site.css">
-</head><body class="inside">
-<a class="skip" href="#main">跳至正文</a>
-<main id="main"><div class="paper paper-article">
-<div class="paper-topline"><span><a href="index.html">Yan</a><span class="mast-seal mast-seal-sm" aria-hidden="true">燕</span></span><span>第 003 期</span><span>2026 年 12 月 16 日</span><span>不定期出刊</span></div>
-<article>
-<p class="paper-kicker"><time datetime="2026-12-16">2026.12.16</time></p>
+</head><body>
+<main class="paper" id="top">
+<div class="topline"><div>第 004 期 · VOL. 004</div><div class="center">A PERSONAL JOURNAL OF IDEAS, OBJECTS &amp; LIFE</div><div class="right">2026 年 12 月 16 日 · 不定期出刊</div></div>
+<header class="masthead">
+<div class="mast-side">保持独立的思考<br>探索未知的热情<br>把想法变成现实的快乐</div>
+<a class="brand" href="index.html" aria-label="Yan 首页">YAN<small>Everything flows, including who I am.</small></a>
+<div class="mast-side right">RESEARCH<br>CREATE<br>TASTE · LIFE</div>
+</header>
+<nav class="nav" aria-label="主导航">
+<a href="index.html#research">Research / 研究</a><a href="index.html#create">Create / 创造</a><a href="index.html#taste">Taste / 品味</a><a href="index.html#life">Life / 人生</a>
+</nav>
+<article class="article">
+<div class="kicker"><span class="dot"></span> Life / 人生 · 随笔</div>
 <h1>如果没有人来访</h1>
-<p class="paper-lede">即使没有任何人访问这个网站，我依然愿意持续建设它。</p>
+<p class="dek">即使没有任何人访问这个网站，我依然愿意持续建设它。</p>
+<div class="byline"><b>BY YAN · 燕</b><span><time datetime="2026-12-16">2026.12.16</time></span></div>
 <div class="prose prose-left"><p>即使没有任何人访问这个网站，我依然愿意持续建设它。</p>
 <p>一个想法刚出现的时候，也许只有一句话。要是等它变成一篇完整的文章才写下来，就很难再看见它最初的样子。</p>
 <p>这里给这一句话留个位置。以后改了主意，也把改主意的那一天记下来。</p>
 </div>
-<nav class="paper-turn">
-<span><a href="devices.html">← 上一篇</a></span>
-<a href="index.html">回头版</a>
-<span><a href="agent-value.html">下一篇 →</a></span>
-</nav>
+<nav class="paper-turn"><span><a href="devices.html">← 上一篇</a></span><a href="index.html">回头版</a><span><a href="agent-value.html">下一篇 →</a></span></nav>
 </article>
-</div></main>
-<footer><span class="mast-seal mast-seal-sm" aria-hidden="true">燕</span>科技产品发烧友、互联网从业者、文艺青年，可能是理想主义者</footer>
+<footer><div><div class="signature"><span class="seal" aria-hidden="true">燕</span></div>科技产品发烧友、互联网从业者、文艺青年，可能是理想主义者。</div><div class="foot-right">© 2026 YAN<br><a href="archive.html">往期</a> · <a href="about.html">关于</a> · <a href="#top">BACK TO TOP ↑</a></div></footer>
+</main>
+<script>
+const poster=document.querySelector('.poster');
+if(poster&&matchMedia('(pointer:fine)').matches){poster.addEventListener('mousemove',e=>{const r=poster.getBoundingClientRect();poster.style.transform='translate('+((e.clientX-r.left)/r.width-.5)*2+'px,'+((e.clientY-r.top)/r.height-.5)*2+'px)'});poster.addEventListener('mouseleave',()=>poster.style.transform='translate(0,0)')}
+</script>
 </body></html>

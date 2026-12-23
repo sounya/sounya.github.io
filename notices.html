@@ -1,20 +1,28 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>启事与行情 — Yan</title><meta name="description" content="做了什么，发布了什么。">
+<title>启事与行情 — YAN</title><meta name="description" content="做了什么，发布了什么。">
 <link rel="icon" href="assets/mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600;700;900&display=swap">
 <link rel="stylesheet" href="assets/site.css">
-</head><body class="inside">
-<a class="skip" href="#main">跳至正文</a>
-<main id="main"><div class="paper">
-<div class="paper-topline"><span><a href="index.html">Yan</a><span class="mast-seal mast-seal-sm" aria-hidden="true">燕</span></span><span>第 004 期</span><span>2026 年 12 月 23 日</span><span>不定期出刊</span></div>
-<article class="paper-about">
-<h1>启事与行情</h1>
-<section class="paper-notice"><p class="paper-kicker"><time datetime="2026-12-23">2026.12.23</time></p><h2>测测你的 AI 管家人格</h2><p>一个 30 秒小测试：8 道日常题，测你愿意把多少事交给 AI。</p><p>四种人格：啥都交给它型、啥都要管型、嘴上放心心里惦记型、大事自己做主型。测完会生成一张人格卡，可以发给朋友对答案。</p></section>
-<p class="paper-archive-link"><a href="index.html">← 回头版</a></p>
-</article>
-</div></main>
-<footer><span class="mast-seal mast-seal-sm" aria-hidden="true">燕</span>科技产品发烧友、互联网从业者、文艺青年，可能是理想主义者</footer>
+</head><body>
+<main class="paper" id="top">
+<div class="topline"><div>第 004 期 · VOL. 004</div><div class="center">A PERSONAL JOURNAL OF IDEAS, OBJECTS &amp; LIFE</div><div class="right">2026 年 12 月 23 日 · 不定期出刊</div></div>
+<header class="masthead">
+<div class="mast-side">保持独立的思考<br>探索未知的热情<br>把想法变成现实的快乐</div>
+<a class="brand" href="index.html" aria-label="Yan 首页">YAN<small>Everything flows, including who I am.</small></a>
+<div class="mast-side right">RESEARCH<br>CREATE<br>TASTE · LIFE</div>
+</header>
+<nav class="nav" aria-label="主导航">
+<a href="index.html#research">Research / 研究</a><a href="index.html#create">Create / 创造</a><a href="index.html#taste">Taste / 品味</a><a href="index.html#life">Life / 人生</a>
+</nav>
+<article class="article article-simple"><h1>启事与行情</h1><section class="notice"><div class="kicker">Notice / 启事 · <time datetime="2026-12-23">2026.12.23</time></div><h2>测测你的 AI 管家人格</h2><p>一个 30 秒小测试：8 道日常题，测你愿意把多少事交给 AI。四种人格，测完生成一张人格卡。</p><p>四种人格：啥都交给它型、啥都要管型、嘴上放心心里惦记型、大事自己做主型。测完会生成一张人格卡，可以发给朋友对答案。</p></section>
+<p class="back-link"><a href="index.html">← 回头版</a></p></article>
+<footer><div><div class="signature"><span class="seal" aria-hidden="true">燕</span></div>科技产品发烧友、互联网从业者、文艺青年，可能是理想主义者。</div><div class="foot-right">© 2026 YAN<br><a href="archive.html">往期</a> · <a href="about.html">关于</a> · <a href="#top">BACK TO TOP ↑</a></div></footer>
+</main>
+<script>
+const poster=document.querySelector('.poster');
+if(poster&&matchMedia('(pointer:fine)').matches){poster.addEventListener('mousemove',e=>{const r=poster.getBoundingClientRect();poster.style.transform='translate('+((e.clientX-r.left)/r.width-.5)*2+'px,'+((e.clientY-r.top)/r.height-.5)*2+'px)'});poster.addEventListener('mouseleave',()=>poster.style.transform='translate(0,0)')}
+</script>
 </body></html>
