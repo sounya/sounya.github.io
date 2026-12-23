@@ -78,21 +78,124 @@ a{color:inherit;text-decoration:none}a:hover{color:var(--accent)}
 .ripple{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border:1.5px solid var(--accent);border-radius:50%;pointer-events:none;animation:ripple 1.4s ease-out forwards}
 @keyframes ripple{from{transform:scale(1);opacity:.85}to{transform:scale(16);opacity:0}}
 @media (prefers-reduced-motion:reduce){.ripple{display:none}}
+
+/* 文章排版 v2 */
+.article .label{border-bottom:1px solid var(--line);padding-bottom:10px;letter-spacing:.3em}
+.prose p{font-size:16.5px;line-height:1.98;letter-spacing:.015em;margin:0 0 1.3em;text-align:justify;text-justify:inter-ideograph;font-feature-settings:"palt" 1}
+.prose h2{font-size:21px;font-weight:900;line-height:1.5;margin:52px 0 20px}
+.prose h2::before{content:"";display:block;width:28px;height:3px;background:var(--accent);margin-bottom:14px}
+.prose .lead{font-size:19px;line-height:1.95;color:#33302a}
+.prose .lead .q{font-weight:900;color:var(--ink)}
+.prose .thesis{border-top:2px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0 28px;margin:36px 0 8px}
+.prose .thesis .pre{font-size:16.5px;line-height:1.9;color:#4c4941;margin:0;text-align:left}
+.prose .thesis .big{font-size:30px;font-weight:900;line-height:1.55;margin:14px 0 0;text-align:left}
+.prose .num{font-family:var(--sans);font-weight:600;color:#c7431f;padding:0 .08em}
+.prose .num-cn{font-weight:900;color:#c7431f}
+.prose .stand{font-size:18.5px;font-weight:600;line-height:1.8;text-align:left;margin:1.7em 0}
+.prose .stand.big{font-size:24px;font-weight:900;line-height:1.65;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0}
+.prose .stand .sub{display:block;font-size:16.5px;font-weight:400;color:#4c4941;margin-top:6px}
+.prose .rows{margin:1.6em 0;border-top:1px solid #c9c3b2}
+.prose .rows div{padding:13px 2px;border-bottom:1px solid #c9c3b2;font-size:16.5px;line-height:1.85}
+.prose .rows .lab{font-family:var(--sans);font-size:11px;letter-spacing:.25em;color:var(--muted);display:block;margin-bottom:4px}
+.prose .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;margin:1.6em 0;border-top:1px solid #c9c3b2}
+.prose .grid2 div{padding:14px 2px;border-bottom:1px solid #c9c3b2;font-size:16px;line-height:1.85}
+.prose .reasons{margin:1.6em 0 1.6em 6px;border-left:2px solid var(--accent);padding-left:22px}
+.prose .reasons div{font-size:16.5px;line-height:1.9;padding:7px 0}
+.prose .aside{font-size:15.5px;line-height:1.9;color:#4c4941;margin:1.6em 0 1.6em 6px;border-left:1px solid #c9c3b2;padding-left:22px;text-align:left}
+.prose .punch{font-size:20px;font-weight:900;line-height:1.7;margin:2.2em 0;text-align:left}
+.prose .cond{margin:1.4em 0;border-top:1px solid var(--line)}
+.prose .cond div{padding:15px 2px;border-bottom:1px solid #c9c3b2;font-size:17px;line-height:1.8}
+.prose .foot{font-size:12.5px;color:var(--muted);line-height:1.85;border-top:1px solid #c9c3b2;padding-top:14px;margin-top:48px;text-align:left}
+.prose .endmark{text-align:center;color:var(--accent);font-size:13px;margin-top:36px}
+.prose ul{margin:1.6em 0;padding:0;list-style:none;border-top:1px solid #c9c3b2}
+.prose li{padding:13px 2px;border-bottom:1px solid #c9c3b2;font-size:16.5px;line-height:1.85}
+@media(max-width:640px){.prose .grid2{grid-template-columns:1fr}.prose .thesis .big{font-size:24px}}
 </style></head><body><div class="topbar"><a class="tb-brand" href="index.html"><b>Yan</b></a><nav><a href="index.html#research" data-nav="research" class="on">研究<small>Research</small></a><a href="index.html#reading" data-nav="reading">读书<small>Reading</small></a><a href="index.html#life" data-nav="life">人生<small>Life</small></a><a href="index.html#contact" data-nav="contact">联系<small>Contact</small></a></nav><a class="tb-close" href="index.html" aria-label="回封面">×</a></div><main class="pbody article">
-<div class="label"><time datetime="2026-12-23">2026.12.23</time></div>
-<h1>价值归谁</h1><p class="dek">差距小，价值归平台；一家明显拉开，价值归模型。</p>
+<div class="label"><span>研究</span><time datetime="2026-12-23">2026.12.23</time></div>
+<h1>价值归谁</h1>
 <div class="byline"></div>
-<div class="prose prose-justify"><p>这周我把 Personal Agent 和 AI 硬件认真过了一遍。起因很简单：我做过手机操作系统，也做过智能硬件，这两件事现在被 AI 搅到了一起，我想弄清楚，钱最后归谁。</p>
-<p>过完之后，剩下的判断只有一句：看各家把任务办成的成功率差多少。差距小，价值归平台；一家明显拉开，价值归模型。</p>
-<p>先说为什么是成功率。我收集了 12 个真实案例，看人们到底把什么交给了 Agent。不是聊天，不是写诗。交出去的是两类事：替你盯着办、把事办完，和省钱、把钱追回来。盯价格、盯到期、跟进没回音的事项、查闲置订阅、谈宽带费。共同点是重复、拖延、要确认、要跟进。单次回答再聪明也解决不了，因为问题不在答案，在持续。</p>
-<p>但委托有边界。我自己撞上过：省钱那类价值最高，我却不肯把真实账单交出去。价值最高的地方，数据门槛也最高。这不是我保守，是这类产品的结构问题——最脆弱的一环，是确认它到底办成没有。执行和确认往往是同一个模型，自己给自己判卷；真相在外部世界，确认的成本可能和执行一样高；失败还是静默的，漏了跟进、记错了事，几周后才暴露。所以结果没法便宜验证的任务，没人敢整件交出去。谁能让用户便宜地确认「它真办了」，谁就拿到授权。这是平台的活，不是模型一家的活。</p>
-<p>硬件这边，我的判断是没有唯一入口。眼镜能看，但续航和重量是约束；耳机佩戴习惯现成，但听得见看不见；手表在腕上，屏幕和算力有限；戒指只能采数据。每一形态都有成立的场景，也都有天花板。硬件越碎片化，统一服务越值钱——换硬件容易，换掉它对你的记忆、习惯和未完成事项，难。做硬件的处境因此被动：占的是场景，关系在服务方手里。翻译功能是前车之鉴，曾经是耳机的卖点，平台免费开放之后，溢价就没了。</p>
-<p>玩家摊开看，没有一家是全的。苹果有入口和最愿意付费的用户，缺服务本身；谷歌最均衡，缺硬件号召力；Meta 服务跑得最快、眼镜卖得最好，没有手机；OpenAI 办成事的能力最强，其他什么都缺。苹果和 OpenAI 最终合作甚至合并，我不意外，一个有入口没大脑，一个有大脑没入口。真合作了谁拿钱，看用户向谁付费、谁能替代谁、记忆归谁。按惯例入口方收租，谷歌每年付给苹果的默认搜索费就是例子。变量在品牌：用户如果认 OpenAI 的名字，主动绕开 Siri，钱就流向模型。而品牌有没有这个力量，取决于成功率拉没拉开。绕了一圈，还是回到那句判断。</p>
-<p>算账这关也不好过。20 美元一个月的订阅，撑不起重度使用：常驻盯守要反复读上下文，确认结果还要再跑一遍，用得越重亏得越多。涨价更糟，轻度用户走，留下来的全是成本最高的。能先赚钱的是苹果，硬件利润垫底、订阅打包、端侧计算。但先赚钱不等于赢，服务一直弱，用户会在别处养成习惯。诺基亚当年也最赚钱。</p>
-<p>再往远看一步。平台中介存在，是因为人的注意力有限，找服务要翻页比价，平台靠聚合注意力抽成。Agent 能并发搜几十轮，这个前提被打破了。终局也许不是更大的平台，而是助手直接连接提供服务的人。「价值归平台」可能只是中间态。这一块我还没完全想通，时间尺度也是十年量级，先记在这里。</p>
-<p>最后说个现成的例子，Muse。它的模型并不占优，14 日留存却高于 ChatGPT。留住人的是记忆、盯守和证据链，不是模型差距。这正好支持上面的判断。下载量是另一回事，六成以上靠广告买来，证明不了需求。需求验证了，生意还没验证，付费人数 Meta 至今没公布。</p>
-<p>什么情况我会改这个判断：用户开始为某一家绕开默认入口；某一家成功率拉开到用户愿意为它换设备；记忆被强制可迁移，锁定消失；Muse 停掉投放后留存塌下来。出现任何一条，这篇重写。</p>
-<p>案例来自用户自报，没有独立验证。Muse 的留存是第三方估算，口径没有公开。</p>
+<div class="prose prose-justify"><p class="lead">这周我把 Personal Agent 和 AI 硬件认真过了一遍。起因很简单：我做过手机操作系统，也做过智能硬件，这两件事现在被 AI 搅到了一起，我想弄清楚，<span class="q">钱最后归谁。</span></p>
+<div class="thesis">
+<p class="pre">过完之后，剩下的判断只有一句：看各家把任务办成的成功率差多少。</p>
+<p class="big">差距小，价值归平台；<br>一家明显拉开，价值归模型。</p>
 </div>
+
+<h2>先说为什么是成功率。</h2>
+<p>我收集了 <span class="num">12</span> 个真实案例，看人们到底把什么交给了 Agent。不是聊天，不是写诗。</p>
+<div class="rows">
+<div><span class="lab">交出去的是两类事：</span>替你盯着办、把事办完，</div>
+<div>和省钱、把钱追回来。</div>
+</div>
+<p>盯价格、盯到期、跟进没回音的事项、查闲置订阅、谈宽带费。</p>
+<p class="stand">共同点是重复、拖延、要确认、要跟进。</p>
+<p>单次回答再聪明也解决不了，因为问题不在答案，在持续。</p>
+
+<h2>但委托有边界。</h2>
+<p>我自己撞上过：省钱那类价值最高，我却不肯把真实账单交出去。价值最高的地方，数据门槛也最高。</p>
+<p>这不是我保守，是这类产品的结构问题——最脆弱的一环，是确认它到底办成没有。</p>
+<div class="reasons">
+<div>执行和确认往往是同一个模型，自己给自己判卷；</div>
+<div>真相在外部世界，确认的成本可能和执行一样高；</div>
+<div>失败还是静默的，漏了跟进、记错了事，几周后才暴露。</div>
+</div>
+<p>所以结果没法便宜验证的任务，没人敢整件交出去。</p>
+<p class="stand big">谁能让用户便宜地确认「它真办了」，谁就拿到授权。</p>
+<p class="stand">这是平台的活，不是模型一家的活。</p>
+
+<h2>硬件这边，我的判断是没有唯一入口。</h2>
+<div class="grid2">
+<div><b>眼镜</b>能看，但续航和重量是约束；</div>
+<div><b>耳机</b>佩戴习惯现成，但听得见看不见；</div>
+<div><b>手表</b>在腕上，屏幕和算力有限；</div>
+<div><b>戒指</b>只能采数据。</div>
+</div>
+<p class="stand">每一形态都有成立的场景，也都有天花板。</p>
+<p class="stand">硬件越碎片化，统一服务越值钱——<span class="sub">换硬件容易，换掉它对你的记忆、习惯和未完成事项，难。</span></p>
+<p>做硬件的处境因此被动：占的是场景，关系在服务方手里。</p>
+<p class="aside">翻译功能是前车之鉴，曾经是耳机的卖点，平台免费开放之后，溢价就没了。</p>
+
+<h2>玩家摊开看，没有一家是全的。</h2>
+<div class="grid2">
+<div><b>苹果</b>有入口和最愿意付费的用户，缺服务本身；</div>
+<div><b>谷歌</b>最均衡，缺硬件号召力；</div>
+<div><b>Meta</b> 服务跑得最快、眼镜卖得最好，没有手机；</div>
+<div><b>OpenAI</b> 办成事的能力最强，其他什么都缺。</div>
+</div>
+<p>苹果和 OpenAI 最终合作甚至合并，我不意外，一个有入口没大脑，一个有大脑没入口。</p>
+<p class="stand">真合作了谁拿钱，看用户向谁付费、谁能替代谁、记忆归谁。</p>
+<p>按惯例入口方收租，谷歌每年付给苹果的默认搜索费就是例子。</p>
+<p>变量在品牌：用户如果认 OpenAI 的名字，主动绕开 Siri，钱就流向模型。</p>
+<p>而品牌有没有这个力量，取决于成功率拉没拉开。绕了一圈，还是回到那句判断。</p>
+
+<h2>算账这关也不好过。</h2>
+<p><span class="num">20</span> 美元一个月的订阅，撑不起重度使用：常驻盯守要反复读上下文，确认结果还要再跑一遍，用得越重亏得越多。</p>
+<p class="stand">涨价更糟，轻度用户走，留下来的全是成本最高的。</p>
+<p>能先赚钱的是苹果，硬件利润垫底、订阅打包、端侧计算。</p>
+<p>但先赚钱不等于赢，服务一直弱，用户会在别处养成习惯。</p>
+<p class="punch">诺基亚当年也最赚钱。</p>
+
+<h2>再往远看一步。</h2>
+<p>平台中介存在，是因为人的注意力有限，找服务要翻页比价，平台靠聚合注意力抽成。</p>
+<p>Agent 能并发搜<span class="num-cn">几十</span>轮，这个前提被打破了。</p>
+<p class="stand big">终局也许不是更大的平台，而是助手直接连接提供服务的人。</p>
+<p class="stand">「价值归平台」可能只是中间态。</p>
+<p class="aside">这一块我还没完全想通，时间尺度也是<span class="num-cn">十年</span>量级，先记在这里。</p>
+
+<h2>最后说个现成的例子，Muse。</h2>
+<p>它的模型并不占优，<span class="num">14</span> 日留存却高于 ChatGPT。</p>
+<p class="stand">留住人的是记忆、盯守和证据链，不是模型差距。</p>
+<p>这正好支持上面的判断。</p>
+<p>下载量是另一回事，<span class="num-cn">六成</span>以上靠广告买来，证明不了需求。</p>
+<p class="stand">需求验证了，生意还没验证，<span class="sub">付费人数 Meta 至今没公布。</span></p>
+
+<h2>什么情况我会改这个判断：</h2>
+<div class="cond">
+<div>用户开始为某一家绕开默认入口；</div>
+<div>某一家成功率拉开到用户愿意为它换设备；</div>
+<div>记忆被强制可迁移，锁定消失；</div>
+<div>Muse 停掉投放后留存塌下来。</div>
+</div>
+<p class="punch">出现任何一条，这篇重写。</p>
+<p class="foot">案例来自用户自报，没有独立验证。Muse 的留存是第三方估算，口径没有公开。</p><div class="endmark">■</div></div>
 </main>
 <script></script></body></html>

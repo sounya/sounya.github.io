@@ -78,17 +78,49 @@ a{color:inherit;text-decoration:none}a:hover{color:var(--accent)}
 .ripple{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border:1.5px solid var(--accent);border-radius:50%;pointer-events:none;animation:ripple 1.4s ease-out forwards}
 @keyframes ripple{from{transform:scale(1);opacity:.85}to{transform:scale(16);opacity:0}}
 @media (prefers-reduced-motion:reduce){.ripple{display:none}}
+
+/* 文章排版 v2 */
+.article .label{border-bottom:1px solid var(--line);padding-bottom:10px;letter-spacing:.3em}
+.prose p{font-size:16.5px;line-height:1.98;letter-spacing:.015em;margin:0 0 1.3em;text-align:justify;text-justify:inter-ideograph;font-feature-settings:"palt" 1}
+.prose h2{font-size:21px;font-weight:900;line-height:1.5;margin:52px 0 20px}
+.prose h2::before{content:"";display:block;width:28px;height:3px;background:var(--accent);margin-bottom:14px}
+.prose .lead{font-size:19px;line-height:1.95;color:#33302a}
+.prose .lead .q{font-weight:900;color:var(--ink)}
+.prose .thesis{border-top:2px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0 28px;margin:36px 0 8px}
+.prose .thesis .pre{font-size:16.5px;line-height:1.9;color:#4c4941;margin:0;text-align:left}
+.prose .thesis .big{font-size:30px;font-weight:900;line-height:1.55;margin:14px 0 0;text-align:left}
+.prose .num{font-family:var(--sans);font-weight:600;color:#c7431f;padding:0 .08em}
+.prose .num-cn{font-weight:900;color:#c7431f}
+.prose .stand{font-size:18.5px;font-weight:600;line-height:1.8;text-align:left;margin:1.7em 0}
+.prose .stand.big{font-size:24px;font-weight:900;line-height:1.65;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0}
+.prose .stand .sub{display:block;font-size:16.5px;font-weight:400;color:#4c4941;margin-top:6px}
+.prose .rows{margin:1.6em 0;border-top:1px solid #c9c3b2}
+.prose .rows div{padding:13px 2px;border-bottom:1px solid #c9c3b2;font-size:16.5px;line-height:1.85}
+.prose .rows .lab{font-family:var(--sans);font-size:11px;letter-spacing:.25em;color:var(--muted);display:block;margin-bottom:4px}
+.prose .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;margin:1.6em 0;border-top:1px solid #c9c3b2}
+.prose .grid2 div{padding:14px 2px;border-bottom:1px solid #c9c3b2;font-size:16px;line-height:1.85}
+.prose .reasons{margin:1.6em 0 1.6em 6px;border-left:2px solid var(--accent);padding-left:22px}
+.prose .reasons div{font-size:16.5px;line-height:1.9;padding:7px 0}
+.prose .aside{font-size:15.5px;line-height:1.9;color:#4c4941;margin:1.6em 0 1.6em 6px;border-left:1px solid #c9c3b2;padding-left:22px;text-align:left}
+.prose .punch{font-size:20px;font-weight:900;line-height:1.7;margin:2.2em 0;text-align:left}
+.prose .cond{margin:1.4em 0;border-top:1px solid var(--line)}
+.prose .cond div{padding:15px 2px;border-bottom:1px solid #c9c3b2;font-size:17px;line-height:1.8}
+.prose .foot{font-size:12.5px;color:var(--muted);line-height:1.85;border-top:1px solid #c9c3b2;padding-top:14px;margin-top:48px;text-align:left}
+.prose .endmark{text-align:center;color:var(--accent);font-size:13px;margin-top:36px}
+.prose ul{margin:1.6em 0;padding:0;list-style:none;border-top:1px solid #c9c3b2}
+.prose li{padding:13px 2px;border-bottom:1px solid #c9c3b2;font-size:16.5px;line-height:1.85}
+@media(max-width:640px){.prose .grid2{grid-template-columns:1fr}.prose .thesis .big{font-size:24px}}
 </style></head><body><div class="topbar"><a class="tb-brand" href="index.html"><b>Yan</b></a><nav><a href="index.html#research" data-nav="research" class="on">研究<small>Research</small></a><a href="index.html#reading" data-nav="reading">读书<small>Reading</small></a><a href="index.html#life" data-nav="life">人生<small>Life</small></a><a href="index.html#contact" data-nav="contact">联系<small>Contact</small></a></nav><a class="tb-close" href="index.html" aria-label="回封面">×</a></div><main class="pbody article">
-<div class="label"><time datetime="2026-12-12">2026.12.12</time></div>
-<h1>Today（此间无限）战略与产品分析</h1><p class="dek">一家用七个月从零做到两亿美元融资的主动型个人 AI 助理公司。</p>
+<div class="label"><span>研究</span><time datetime="2026-12-12">2026.12.12</time></div>
+<h1>Today（此间无限）战略与产品分析</h1>
 <div class="byline"></div>
-<div class="prose prose-justify"><p>整理时间：2026 年 12 月 12 日</p>
+<div class="prose prose-justify"><p class="stand">整理时间：<span class="num">2026</span> 年 <span class="num">12</span> 月 <span class="num">12</span> 日</p>
 <h2 id="sec-1">一、一句话结论</h2>
 <p>这是一家用七个月从零做到两亿美元融资的公司，产品是主动型的个人 AI 助理，目前国内版免费、未商业化。它的能力被验证了一部分，商业模式完全没被验证。决定它成败的不是技术，是它能不能拿到别人手里的东西：硬件、系统权限、微信生态。</p>
 <h2 id="sec-2">二、基本情况</h2>
-<p>公司主体叫此间无限（上海）智能科技有限公司，也对外使用汇翮（上海）智能科技有限公司，工商登记成立时间是 2026 年 3 月 4 日，注册地在上海青浦，注册资本 1000 万美元。有报道称公司 2025 年 12 月就创立、总部在徐汇，与工商信息不一致，这里按工商登记为准。</p>
-<p>创始人齐俊元，上海交大信息管理与信息系统专业。2011 年大三开始创业，2013 年推出团队协作软件 Teambition，2016 年拿到腾讯战略投资，2019 年被阿里巴巴收购，交易金额约 1 亿美元。之后他在阿里负责阿里云盘，2021 年上线。2023 年初加入字节跳动，任飞书产品副总裁，后转去负责豆包 PC 端，2025 年 11 月离职。</p>
-<p>一个容易被忽略的细节：today.ai 这个域名他在 2014 年就买下了，当时 AI 还是个没人关注的词。</p>
+<p>公司主体叫此间无限（上海）智能科技有限公司，也对外使用汇翮（上海）智能科技有限公司，工商登记成立时间是 <span class="num">2026</span> 年 <span class="num">3</span> 月 <span class="num">4</span> 日，注册地在上海青浦，注册资本 <span class="num">1000</span> 万美元。有报道称公司 <span class="num">2025</span> 年 <span class="num">12</span> 月就创立、总部在徐汇，与工商信息不一致，这里按工商登记为准。</p>
+<p>创始人齐俊元，上海交大信息管理与信息系统专业。<span class="num">2011</span> 年大三开始创业，<span class="num">2013</span> 年推出团队协作软件 Teambition，<span class="num">2016</span> 年拿到腾讯战略投资，<span class="num">2019</span> 年被阿里巴巴收购，交易金额约 <span class="num">1</span> 亿美元。</p><p>之后他在阿里负责阿里云盘，<span class="num">2021</span> 年上线。<span class="num">2023</span> 年初加入字节跳动，任飞书产品副总裁，后转去负责豆包 PC 端，<span class="num">2025</span> 年 <span class="num">11</span> 月离职。</p>
+<p>一个容易被忽略的细节：today.ai 这个域名他在 <span class="num">2014</span> 年就买下了，当时 AI 还是个没人关注的词。</p>
 <h2 id="sec-3">三、时间线</h2>
 <ul>
 <li>2014 年，买下 today.ai 域名。</li>
@@ -102,60 +134,60 @@ a{color:inherit;text-decoration:none}a:hover{color:var(--accent)}
 <li>2026 年 12 月 6 日，在极客公园创新大会上公开讲 2027 年要验证的三件事。</li>
 </ul>
 <h2 id="sec-4">四、时间线上值得注意三点</h2>
-<p>钱到得比成果早。3 月拿 1000 万美元时团队还没齐、产品还没有；10 月拿 2 亿美元时国内上线才一个月，用户规模和收入都没公开。这是资本驱动的融资，不是数据驱动的融资。</p>
-<p>方向中途改过一次。3 月写的是「GUI Agent 手机」，7 月内测时已经是主动型个人助理。这两个不是一回事，转向大概率发生在 3 到 7 月之间。改方向的原因可能是他判断清楚：替用户操作手机这条路，权限最终在手机厂商手里，不牢。</p>
+<p>钱到得比成果早。<span class="num">3</span> 月拿 <span class="num">1000</span> 万美元时团队还没齐、产品还没有；<span class="num">10</span> 月拿 <span class="num">2</span> 亿美元时国内上线才一个月，用户规模和收入都没公开。这是资本驱动的融资，不是数据驱动的融资。</p>
+<p>方向中途改过一次。<span class="num">3</span> 月写的是「GUI Agent 手机」，<span class="num">7</span> 月内测时已经是主动型个人助理。这两个不是一回事，转向大概率发生在 <span class="num">3</span> 到 <span class="num">7</span> 月之间。改方向的原因可能是他判断清楚：替用户操作手机这条路，权限最终在手机厂商手里，不牢。</p>
 <p>节奏在加速。离职到注册四个月，注册到内测四个月，内测到上线两个月，上线到两亿美元一个月，间隔越来越短。</p>
 <h2 id="sec-5">五、产品现在是什么样</h2>
 <p>Today 是一个 App，覆盖 iOS、安卓、Windows、Mac、Linux。接入日历、邮箱、钉钉、企业微信、百度网盘、金山文档、腾讯会议等二十多个工具。微信、淘宝、美团这类高频应用还没打通。</p>
 <p>设计上跟一般聊天机器人不一样。左边是持续对话，右边分几块，分别放当天要关注的事、正在执行的任务、关于你的记忆。注册时必须给助手起名字，所有交互在一个窗口里完成，不按任务开新窗口。</p>
 <p>它的核心卖点是主动性。有一个真实的用户案例：某位用户有一笔十万元的项目款逾期未收，Today 读取他的录音记录后发现已经过了付款日，主动提醒他跟进。这类事情不需要用户下指令，是它自己发现的，这也是它和普通 AI 助手最实质的区别。</p>
-<p>目前国内版免费，没有商业化。</p>
+<p class="stand">目前国内版免费，没有商业化。</p>
 <h2 id="sec-6">六、他自己怎么讲这套战略</h2>
-<p>2026 年 12 月 6 日，他和极客公园创始人张鹏对谈，讲了几个框架。</p>
-<p>Personal AI 的四个关键词：主动性、Always on、个性化、低成本。主动性是前提，个性化决定主动会不会变成打扰，低成本决定能不能 7x24 小时一直跑。</p>
-<p>2027 年要验证三件事。第一，交互方式大变，能看、能听、能自然对话。第二，长任务能力显著提升，他举的例子是「你让他帮你减肥，三个月以后真的是瘦」。第三，和硬件有很好的连接，原话是「希望这些上下文能够通过硬件的形式和大家的 personal system 连在一起」。</p>
-<p>注意第三条用的是「连接」，不是「自己做硬件」。</p>
+<p class="stand"><span class="num">2026</span> 年 <span class="num">12</span> 月 <span class="num">6</span> 日，他和极客公园创始人张鹏对谈，讲了几个框架。</p>
+<p>Personal AI 的四个关键词：主动性、Always on、个性化、低成本。主动性是前提，个性化决定主动会不会变成打扰，低成本决定能不能 <span class="num">7</span>x<span class="num">24</span> 小时一直跑。</p>
+<p><span class="num">2027</span> 年要验证三件事。第一，交互方式大变，能看、能听、能自然对话。第二，长任务能力显著提升，他举的例子是「你让他帮你减肥，三个月以后真的是瘦」。第三，和硬件有很好的连接，原话是「希望这些上下文能够通过硬件的形式和大家的 personal system 连在一起」。</p>
+<p class="stand">注意第三条用的是「连接」，不是「自己做硬件」。</p>
 <p>他认为创业公司还有两条活路。一是这个品类离最终形态还很远，别人能复制今天的 Today，但只要你下一次变化更早更好，就能跑在前面。二是个人助理可能成为新的超级入口，大厂不会接受被一家通吃，中立的创业公司反而可能成为整个生态的共同伙伴。</p>
 <p>他也说自己对今天的 Today 很不满意，还强调这行的功夫在苦活上：数据认真标、评测认真做、用浏览器操作、手机操作、打电话、协议接入这些方式一点点连通现实世界。</p>
 <h2 id="sec-7">七、投资人为什么要给这个钱</h2>
-<p>有从业者的评价很直接：「齐俊元这个人就值 1 亿美元。」这句话大概能解释一部分估值，投资人买的不是现在这款产品，是这个人的判断力、这个时间窗口、以及下一代个人入口可能出现的新机会。</p>
-<p>股东名单本身也说明问题。IDG、红杉、五源是财务投资人，要的是规模和能讲清楚的收入模型。腾讯和蚂蚁是产业方，两家同时出现很少见，说明都在卡位，也说明股东里坐着两个会做同类产品的巨头。传音控股是手机厂商，在新兴市场出货量第一，握硬件渠道。同歌创投背后是歌尔，做声学和 XR 整机，米哈游也是它的出资方之一。上海交大菡源资产是背书和人才渠道。</p>
+<p>有从业者的评价很直接：「齐俊元这个人就值 <span class="num">1</span> 亿美元。」这句话大概能解释一部分估值，投资人买的不是现在这款产品，是这个人的判断力、这个时间窗口、以及下一代个人入口可能出现的新机会。</p>
+<p>股东名单本身也说明问题。IDG、红杉、五源是财务投资人，要的是规模和能讲清楚的收入模型。腾讯和蚂蚁是产业方，两家同时出现很少见，说明都在卡位，也说明股东里坐着两个会做同类产品的巨头。</p><p>传音控股是手机厂商，在新兴市场出货量第一，握硬件渠道。同歌创投背后是歌尔，做声学和 XR 整机，米哈游也是它的出资方之一。上海交大菡源资产是背书和人才渠道。</p>
 <h2 id="sec-8">八、股东结构可能指向的四个方向</h2>
-<p>这一段是我的推测，不是公司的公开计划。</p>
+<p class="stand">这一段是我的推测，不是公司的公开计划。</p>
 <p>腾讯这一侧，指向微信生态：账号、支付、群聊、内容，做替你盯人和筛信息。起点便宜，但命门在对方手里。</p>
 <p>蚂蚁这一侧，指向钱和生活：账单、还款、报销、订票、本地生活。同样容易起量，同样受制于人。</p>
 <p>传音这一侧，指向新兴市场：预装、本地语言、本地支付（非洲走 M-Pesa 这类而不是微信支付）、配套的低价硬件。这条路不性感，但是巨头进不去，是唯一可能独占的市场。</p>
 <p>同歌这一侧，指向设备和人格：耳机、眼镜、挂件这类常驻形态，加上米哈游系的二次元 IP。</p>
 <p>这四个方向互相打架。做硬件会削弱前两个要的 App 入口，在微信里做太深会失去中立性，传音要的极致低成本跟深度个人记忆根本是两套产品。所以不可能四条都做，比较可能的顺序是先吃前两条，后两条留作后手。</p>
 <h2 id="sec-9">九、产品可能怎么走</h2>
-<p>这一段同样是推测。</p>
-<p>2026 年，用 App 打底。这一年的真目标不是用户数，是留存和任务完成率，特别是主动提醒的准确度，以及长任务能不能跑完一半以上。变现大概只能试订阅。</p>
-<p>2027 年上半年，做多模态和常驻。屏幕理解、语音常驻、后台长时间运行。难点不在模型，在功耗、延迟、误报率，以及手机系统愿不愿意给后台权限。这一步大概率还是 App 加深系统权限调用，不是自己做硬件。</p>
-<p>2027 年下半年到 2028 年初，接硬件连接层。云上管上下文，硬件负责采集和在场，中间靠协议或 SDK 打通。如果这一步跑通，产品就从「打开才能用」变成「一直在你身边」，主动性这件事才真正成立，因为人一天里重要的时刻大多不在手机屏幕前。</p>
-<p>2028 年之后，路线分岔。一条是跟手机或硬件厂商合作拿预装和系统权限，换规模，代价是受制于人；另一条是靠能力硬到用户愿意为它单独开权限，独立活着。多数公司是前者养着后者。商业上终点只可能是订阅，或者按它替代掉的服务收费，天花板在愿意付月费的人数，不在使用深度。</p>
+<p class="stand">这一段同样是推测。</p>
+<p><span class="num">2026</span> 年，用 App 打底。这一年的真目标不是用户数，是留存和任务完成率，特别是主动提醒的准确度，以及长任务能不能跑完一半以上。变现大概只能试订阅。</p>
+<p><span class="num">2027</span> 年上半年，做多模态和常驻。屏幕理解、语音常驻、后台长时间运行。难点不在模型，在功耗、延迟、误报率，以及手机系统愿不愿意给后台权限。这一步大概率还是 App 加深系统权限调用，不是自己做硬件。</p>
+<p><span class="num">2027</span> 年下半年到 <span class="num">2028</span> 年初，接硬件连接层。云上管上下文，硬件负责采集和在场，中间靠协议或 SDK 打通。如果这一步跑通，产品就从「打开才能用」变成「一直在你身边」，主动性这件事才真正成立，因为人一天里重要的时刻大多不在手机屏幕前。</p>
+<p><span class="num">2028</span> 年之后，路线分岔。一条是跟手机或硬件厂商合作拿预装和系统权限，换规模，代价是受制于人；另一条是靠能力硬到用户愿意为它单独开权限，独立活着。多数公司是前者养着后者。商业上终点只可能是订阅，或者按它替代掉的服务收费，天花板在愿意付月费的人数，不在使用深度。</p>
 <h2 id="sec-10">十、它做得好的地方</h2>
-<p>七个月从注册到两亿美元，中途还完成了一次方向校准，决策和执行效率是真的。</p>
-<p>它是国内第一款把「主动性」做进日常使用的产品，而且有真实案例，不是演示视频里才成立。</p>
-<p>1000 万美元两天到账，创始人在资本侧的号召力是真实的，不是叙事。</p>
+<p class="stand">七个月从注册到两亿美元，中途还完成了一次方向校准，决策和执行效率是真的。</p>
+<p class="stand">它是国内第一款把「主动性」做进日常使用的产品，而且有真实案例，不是演示视频里才成立。</p>
+<p class="stand"><span class="num">1000</span> 万美元两天到账，创始人在资本侧的号召力是真实的，不是叙事。</p>
 <p>团队能力被多个从业者认可。三层自建（Harness、Infra、模型）加上愿意做苦活的路线，构成一种可以兑现的执行壁垒，不靠讲故事。</p>
-<p>最早那轮就引入了阶跃星辰，模型侧留了后手。</p>
+<p class="stand">最早那轮就引入了阶跃星辰，模型侧留了后手。</p>
 <h2 id="sec-11">十一、它的风险</h2>
 <p>最关键的一条：成功高度依赖别人配合。硬件厂、系统权限、微信生态，没有一样在它自己手里。</p>
-<p>成本。海外同类产品单用户月服务成本在三十多美元这个量级，规模化的商业化可能要等到 2027 到 2028 年成本降下来。</p>
+<p>成本。海外同类产品单用户月服务成本在三十多美元这个量级，规模化的商业化可能要等到 <span class="num">2027</span> 到 <span class="num">2028</span> 年成本降下来。</p>
 <p>大厂同时在场。阿里千问 GO！已经上线，腾讯 HandyBot 在微信里试水，字节有小豆，蚂蚁有灵光，每家资源都比它多。更麻烦的是，手机厂商一旦把系统级助理做顺，App 这一层可能一夜之间变成免费功能，窗口期大概两三年。</p>
-<p>监管。2026 年 7 月 15 日施行的《人工智能拟人化互动服务管理暂行办法》第八条，明确禁止过度迎合、诱导情感依赖或沉迷。这跟它「像人」「要有名字」「单一窗口」这套设计直接相关。</p>
-<p>措辞留了余地。12 月那句「和硬件连接」两头都通，退一步能退成 SDK，进一步能进成合作款，说明到那时候内部还没定案。</p>
-<p>估值提前透支。56 亿对应的是 2027 年那三件事能不能兑现，不是今天的收入。</p>
+<p>监管。<span class="num">2026</span> 年 <span class="num">7</span> 月 <span class="num">15</span> 日施行的《人工智能拟人化互动服务管理暂行办法》第八条，明确禁止过度迎合、诱导情感依赖或沉迷。这跟它「像人」「要有名字」「单一窗口」这套设计直接相关。</p>
+<p>措辞留了余地。<span class="num">12</span> 月那句「和硬件连接」两头都通，退一步能退成 SDK，进一步能进成合作款，说明到那时候内部还没定案。</p>
+<p class="stand">估值提前透支。<span class="num">56</span> 亿对应的是 <span class="num">2027</span> 年那三件事能不能兑现，不是今天的收入。</p>
 <h2 id="sec-12">十二、接下来该看什么</h2>
-<p>看招人：出现硬件、声学、嵌入式、结构、供应链这类岗位，说明比公开说法走得更快。</p>
-<p>看合作：跟传音、歌尔系、同歌被投企业、米哈游系的公开合作，是接硬件这条路的前置信号。</p>
+<p class="stand">看招人：出现硬件、声学、嵌入式、结构、供应链这类岗位，说明比公开说法走得更快。</p>
+<p class="stand">看合作：跟传音、歌尔系、同歌被投企业、米哈游系的公开合作，是接硬件这条路的前置信号。</p>
 <p>看开放形态：有没有 SDK、协议、或者给第三方硬件的接入方案，这决定它是自己做设备还是当大脑。</p>
-<p>看定价：订阅方案一旦落地，能反推出它选的是服务少数深度用户还是争取广度。</p>
-<p>判断真假看时间点。到 2027 年年中，如果招人和合作都还是零，那 12 月那句话里融资叙事的分量就大于产品计划。反过来，先冒出来的是声学、嵌入式这类岗位，或者有了公开的硬件合作，那就是真在动。</p>
+<p class="stand">看定价：订阅方案一旦落地，能反推出它选的是服务少数深度用户还是争取广度。</p>
+<p>判断真假看时间点。到 <span class="num">2027</span> 年年中，如果招人和合作都还是零，那 <span class="num">12</span> 月那句话里融资叙事的分量就大于产品计划。反过来，先冒出来的是声学、嵌入式这类岗位，或者有了公开的硬件合作，那就是真在动。</p>
 <h2 id="sec-13">十三、哪些是事实，哪些是推测</h2>
 <p>事实部分：公司主体、注册时间、融资金额和投资方、上线时间、产品接入了哪些工具、创始人的履历和时间线、他在极客公园大会上的公开表述、竞品的动态、监管条款。这些都有公开来源。</p>
 <p>推测部分：股东结构对应的四个方向、四阶段路线、窗口期两三年、内部尚未定案、以及他个人真实想法那几条。这些是从行为和公开信息反推的，逻辑上说得通但不等于事实。</p>
 <p>需要注意的是，我看不到它的代码和内部计划，所有关于架构和技术实现的说法都是行为层面的观察，不是确认。</p>
-</div>
+<div class="endmark">■</div></div>
 </main>
 <script></script></body></html>

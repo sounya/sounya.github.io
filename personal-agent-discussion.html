@@ -78,34 +78,66 @@ a{color:inherit;text-decoration:none}a:hover{color:var(--accent)}
 .ripple{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border:1.5px solid var(--accent);border-radius:50%;pointer-events:none;animation:ripple 1.4s ease-out forwards}
 @keyframes ripple{from{transform:scale(1);opacity:.85}to{transform:scale(16);opacity:0}}
 @media (prefers-reduced-motion:reduce){.ripple{display:none}}
+
+/* 文章排版 v2 */
+.article .label{border-bottom:1px solid var(--line);padding-bottom:10px;letter-spacing:.3em}
+.prose p{font-size:16.5px;line-height:1.98;letter-spacing:.015em;margin:0 0 1.3em;text-align:justify;text-justify:inter-ideograph;font-feature-settings:"palt" 1}
+.prose h2{font-size:21px;font-weight:900;line-height:1.5;margin:52px 0 20px}
+.prose h2::before{content:"";display:block;width:28px;height:3px;background:var(--accent);margin-bottom:14px}
+.prose .lead{font-size:19px;line-height:1.95;color:#33302a}
+.prose .lead .q{font-weight:900;color:var(--ink)}
+.prose .thesis{border-top:2px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0 28px;margin:36px 0 8px}
+.prose .thesis .pre{font-size:16.5px;line-height:1.9;color:#4c4941;margin:0;text-align:left}
+.prose .thesis .big{font-size:30px;font-weight:900;line-height:1.55;margin:14px 0 0;text-align:left}
+.prose .num{font-family:var(--sans);font-weight:600;color:#c7431f;padding:0 .08em}
+.prose .num-cn{font-weight:900;color:#c7431f}
+.prose .stand{font-size:18.5px;font-weight:600;line-height:1.8;text-align:left;margin:1.7em 0}
+.prose .stand.big{font-size:24px;font-weight:900;line-height:1.65;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0}
+.prose .stand .sub{display:block;font-size:16.5px;font-weight:400;color:#4c4941;margin-top:6px}
+.prose .rows{margin:1.6em 0;border-top:1px solid #c9c3b2}
+.prose .rows div{padding:13px 2px;border-bottom:1px solid #c9c3b2;font-size:16.5px;line-height:1.85}
+.prose .rows .lab{font-family:var(--sans);font-size:11px;letter-spacing:.25em;color:var(--muted);display:block;margin-bottom:4px}
+.prose .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;margin:1.6em 0;border-top:1px solid #c9c3b2}
+.prose .grid2 div{padding:14px 2px;border-bottom:1px solid #c9c3b2;font-size:16px;line-height:1.85}
+.prose .reasons{margin:1.6em 0 1.6em 6px;border-left:2px solid var(--accent);padding-left:22px}
+.prose .reasons div{font-size:16.5px;line-height:1.9;padding:7px 0}
+.prose .aside{font-size:15.5px;line-height:1.9;color:#4c4941;margin:1.6em 0 1.6em 6px;border-left:1px solid #c9c3b2;padding-left:22px;text-align:left}
+.prose .punch{font-size:20px;font-weight:900;line-height:1.7;margin:2.2em 0;text-align:left}
+.prose .cond{margin:1.4em 0;border-top:1px solid var(--line)}
+.prose .cond div{padding:15px 2px;border-bottom:1px solid #c9c3b2;font-size:17px;line-height:1.8}
+.prose .foot{font-size:12.5px;color:var(--muted);line-height:1.85;border-top:1px solid #c9c3b2;padding-top:14px;margin-top:48px;text-align:left}
+.prose .endmark{text-align:center;color:var(--accent);font-size:13px;margin-top:36px}
+.prose ul{margin:1.6em 0;padding:0;list-style:none;border-top:1px solid #c9c3b2}
+.prose li{padding:13px 2px;border-bottom:1px solid #c9c3b2;font-size:16.5px;line-height:1.85}
+@media(max-width:640px){.prose .grid2{grid-template-columns:1fr}.prose .thesis .big{font-size:24px}}
 </style></head><body><div class="topbar"><a class="tb-brand" href="index.html"><b>Yan</b></a><nav><a href="index.html#research" data-nav="research" class="on">研究<small>Research</small></a><a href="index.html#reading" data-nav="reading">读书<small>Reading</small></a><a href="index.html#life" data-nav="life">人生<small>Life</small></a><a href="index.html#contact" data-nav="contact">联系<small>Contact</small></a></nav><a class="tb-close" href="index.html" aria-label="回封面">×</a></div><main class="pbody article">
-<div class="label"><time datetime="2026-12-23">2026.12.23</time></div>
-<h1>Personal Agent 讨论整理</h1><p class="dek">真正的分水岭是 Agent 能否在不同品牌硬件之间共享上下文，并安全地替人办事。</p>
+<div class="label"><span>研究</span><time datetime="2026-12-23">2026.12.23</time></div>
+<h1>Personal Agent 讨论整理</h1>
 <div class="byline"></div>
 <div class="prose prose-justify"><h2 id="sec-1">1. 为什么是现在</h2>
 <p>过去 APP 只能被动等、只管一件事、记不住你、理解不了自然语言。Personal Agent 有云电脑（关掉也在后台跑）、能跨应用执行、有长期记忆（记住习惯和偏好）、会主动找你，把&quot;人找服务&quot;变成&quot;服务找人&quot;。</p>
 <h2 id="sec-2">2. 社会关系视角</h2>
-<p>Personal Agent 更像数字代理人：贴身助理（认识你、记得习惯、不在场也替你办事）、主人代表（授权范围内替你订票、跟进沟通，关键决定交你确认）、关系中间人（记住你与他人之间发生过什么，帮你维系和协调）。它没有独立社会身份，不能替你承担后果，处在&quot;工具&quot;和&quot;人&quot;之间。</p>
+<p>Personal Agent 更像数字代理人：贴身助理（认识你、记得习惯、不在场也替你办事）、主人代表（授权范围内替你订票、跟进沟通，关键决定交你确认）、关系中间人（记住你与他人之间发生过什么，帮你维系和协调）。</p><p>它没有独立社会身份，不能替你承担后果，处在&quot;工具&quot;和&quot;人&quot;之间。</p>
 <h2 id="sec-3">3. Muse Network</h2>
-<p>让每个人的 Personal Agent 彼此连接、替主人协商事务。以人为中心，每个 Muse 保留主人的偏好、记忆和目标，只按授权范围行动。最小披露：约饭时只交换&quot;哪些时段可用&quot;，不交出完整日历或私人原因。双向信任：连接需双方邀请并同意，可按联系人设边界，随时查看对话、介入或断开。读写分离：读取消息的 Agent 只能起草回复，再由独立审核模型检查是否超出授权，最后才发送。端到端加密直连：每个 Muse 运行在独立云端虚拟机中，两台虚拟机直接通信，中央系统只核验身份和管理连接，不持有可读消息密钥。</p>
+<p>让每个人的 Personal Agent 彼此连接、替主人协商事务。以人为中心，每个 Muse 保留主人的偏好、记忆和目标，只按授权范围行动。最小披露：约饭时只交换&quot;哪些时段可用&quot;，不交出完整日历或私人原因。</p><p>双向信任：连接需双方邀请并同意，可按联系人设边界，随时查看对话、介入或断开。读写分离：读取消息的 Agent 只能起草回复，再由独立审核模型检查是否超出授权，最后才发送。</p><p>端到端加密直连：每个 Muse 运行在独立云端虚拟机中，两台虚拟机直接通信，中央系统只核验身份和管理连接，不持有可读消息密钥。</p>
 <h2 id="sec-4">4. 硬件格局反转</h2>
-<p>移动互联网是硬件高度统一（手机一台入口，APP 各自为政）；Personal Agent 时代是硬件碎片化、软件服务统一化。眼镜、耳机、吊坠、车机、手机各自管一块感知和呈现，价值不再来自自身功能，而是能否稳定提供别人拿不到的情境信息，全靠同一个 Agent 串起来。但 Agent 要跨应用执行，得各家开放接口，微信、美团等超级 APP 大多不开放，跨应用执行还是硬骨头。</p>
+<p>移动互联网是硬件高度统一（手机一台入口，APP 各自为政）；Personal Agent 时代是硬件碎片化、软件服务统一化。眼镜、耳机、吊坠、车机、手机各自管一块感知和呈现，价值不再来自自身功能，而是能否稳定提供别人拿不到的情境信息，全靠同一个 Agent 串起来。</p><p>但 Agent 要跨应用执行，得各家开放接口，微信、美团等超级 APP 大多不开放，跨应用执行还是硬骨头。</p>
 <h2 id="sec-5">5. 机器人的特殊位置</h2>
-<p>机器人是 Agent 的手和脚，让 Agent 从&quot;替你查资料、发消息&quot;变成能直接动手改变现实。它不只是收信息，还能改变物理世界，动作本身有现实成本，所以人必须保留对它的直接约束，也愿意为它单独付费。它的独立性有前提：必须稳定处理即时物理反馈，并让人随时约束。一旦授权失控，误操作、撞坏东西或者被恶意指令带着干坏事，后果比软件严重得多。</p>
+<p>机器人是 Agent 的手和脚，让 Agent 从&quot;替你查资料、发消息&quot;变成能直接动手改变现实。它不只是收信息，还能改变物理世界，动作本身有现实成本，所以人必须保留对它的直接约束，也愿意为它单独付费。</p><p>它的独立性有前提：必须稳定处理即时物理反馈，并让人随时约束。一旦授权失控，误操作、撞坏东西或者被恶意指令带着干坏事，后果比软件严重得多。</p>
 <h2 id="sec-6">6. 硬件全景地图</h2>
-<p>第一圈随身感知层：手机、电脑、眼镜、耳机、手表、戒指、吊坠，负责看、听、记和交互。
+<div class="grid2"><div>第一圈随身感知层：手机、电脑、眼镜、耳机、手表、戒指、吊坠，负责看、听、记和交互。
 第二圈家庭与办公中枢：路由器、AI 主机、桌面机器人、NAS，负责常驻运行、本地记忆和任务执行。
 第三圈物理执行层：扫地机、机械臂、服务机器人、工业机器人，负责把判断变成动作。
-第四圈云端与边缘算力：云端负责大模型训练、复杂推理和工具连接；边缘节点负责低延迟计算；端侧芯片负责唤醒、记忆、隐私处理和轻量推理。
-第五圈底层基础设施：操作系统从&quot;管理应用&quot;转向&quot;理解人、调度设备和执行任务&quot;；通信协议、权限体系、身份认证和安全机制决定碎片化硬件能否被同一个 Agent 调用。</p>
+第四圈云端与边缘算力：云端负责大模型训练、复杂推理和工具连接；</div><div>边缘节点负责低延迟计算；</div><div>端侧芯片负责唤醒、记忆、隐私处理和轻量推理。
+第五圈底层基础设施：操作系统从&quot;管理应用&quot;转向&quot;理解人、调度设备和执行任务&quot;；</div><div>通信协议、权限体系、身份认证和安全机制决定碎片化硬件能否被同一个 Agent 调用。</div></div>
 <h2 id="sec-7">7. 截至2026年底最有希望的硬件</h2>
-<p>已能卖出去的：AI 眼镜（2026上半年全球出货约420万台，同比增长127%）、AI 耳机（千问和Bose联合出耳夹式，支持翻译、听记和语音交办）、Muse Charm 挂坠（Meta个人智能体Muse配带摄像头的挂坠，首发当天能帮着下单）、Violoop桌面设备（接在电脑上看屏幕、跨应用办事，海外众筹8553台订单）。
-正在跑通场景的：扫地机器人（石头G30s Pro能越过比较高的门槛）、SwitchBot H1（在深圳奶茶亭做茶饮）、桌面助理机器人Loona（本体是充电站，能总结邮件、安排日程）。
-还只是雏形的：人形机器人（优必选优世界京东预订单超5000台，但单台近40万元，离家用还远）、Agent PC（阿里Qwen Book等已亮相，但跨应用执行还没定论）。</p>
+<p>已能卖出去的：AI 眼镜（<span class="num">2026</span>上半年全球出货约<span class="num">420</span>万台，同比增长<span class="num">127%</span>）、AI 耳机（千问和Bose联合出耳夹式，支持翻译、听记和语音交办）、Muse Charm 挂坠（Meta个人智能体Muse配带摄像头的挂坠，首发当天能帮着下单）、Violoop桌面设备（接在电脑上看屏幕、跨应用办事，海外众筹<span class="num">8553</span>台订单）。</p><p>
+正在跑通场景的：扫地机器人（石头G<span class="num">30</span>s Pro能越过比较高的门槛）、SwitchBot H<span class="num">1</span>（在深圳奶茶亭做茶饮）、桌面助理机器人Loona（本体是充电站，能总结邮件、安排日程）。</p><p>
+还只是雏形的：人形机器人（优必选优世界京东预订单超<span class="num">5000</span>台，但单台近<span class="num">40</span>万元，离家用还远）、Agent PC（阿里Qwen Book等已亮相，但跨应用执行还没定论）。</p>
 <h2 id="sec-8">8. AI眼镜为什么更容易先普及</h2>
-<p>使用场景更直接（翻译、导航、识物、录音记录，走路旅行开会都能用）；使用成本较低（以音频、拍摄和语音交互为主，佩戴携带比机器人简单）；技术验证更快（出货量在持续买）；商业模式更清楚（卖硬件，也能接入地图、支付和生活服务）。桌面机器人更像电脑旁的助理，活动范围通常固定在桌面，功能高度依赖手机或电脑，用户愿意为情绪价值付费但长期高频使用的理由还不够强。</p>
+<div class="grid2"><div>使用场景更直接（翻译、导航、识物、录音记录，走路旅行开会都能用）；</div><div>使用成本较低（以音频、拍摄和语音交互为主，佩戴携带比机器人简单）；</div><div>技术验证更快（出货量在持续买）；</div><div>商业模式更清楚（卖硬件，也能接入地图、支付和生活服务）。桌面机器人更像电脑旁的助理，活动范围通常固定在桌面，功能高度依赖手机或电脑，用户愿意为情绪价值付费但长期高频使用的理由还不够强。</div></div>
 <h2 id="sec-9">9. 核心判断</h2>
-<p>普通边缘硬件价值被 Agent 吸走，变成 Agent 的感官和出口，价值取决于独特性；机器人靠物理执行能力和到场能力独立有价值，但安全授权要收得更紧。Personal Agent 普及后，手机和电脑从唯一入口变成重要节点，Agent 平台掌握身份、记忆和调度权，成为新的生态中心。真正的分水岭是 Agent 能否在不同品牌硬件之间共享上下文，并安全地替人办事。</p>
-</div>
+<p>普通边缘硬件价值被 Agent 吸走，变成 Agent 的感官和出口，价值取决于独特性；机器人靠物理执行能力和到场能力独立有价值，但安全授权要收得更紧。Personal Agent 普及后，手机和电脑从唯一入口变成重要节点，Agent 平台掌握身份、记忆和调度权，成为新的生态中心。</p><p>真正的分水岭是 Agent 能否在不同品牌硬件之间共享上下文，并安全地替人办事。</p>
+<div class="endmark">■</div></div>
 </main>
 <script></script></body></html>
