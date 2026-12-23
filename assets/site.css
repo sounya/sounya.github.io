@@ -597,3 +597,29 @@ body.inside::before{content:"";position:fixed;left:0;top:0;width:100%;height:2px
 .paper-index-meta{font-size:13px;color:var(--dim);letter-spacing:.06em;white-space:nowrap}
 @media(max-width:900px){.paper-grid{grid-template-columns:1fr}.paper-headline{border-right:0;padding-right:0}.paper-side{padding-left:0;margin-top:30px}.paper-sections{grid-template-columns:repeat(2,1fr)}.paper-section{border-left:0;border-top:1px solid var(--line);padding-left:2px}}
 @media(max-width:740px){.paper-masthead{grid-template-columns:1fr;text-align:center}.mast-side{display:none}.mast-seal{right:-40px;width:30px;height:30px}.paper-columns{columns:1}.paper-nav{gap:8px 20px;font-size:15px}.paper-index a{grid-template-columns:48px minmax(0,1fr)}.paper-index-meta{grid-column:2}.paper-sections{grid-template-columns:1fr}}
+
+/* Article issues use the same newspaper format as the front page. */
+.paper-headline h1{font:400 clamp(44px,6vw,84px)/1.12 var(--serif);letter-spacing:-.01em}
+.paper-headline h1 a:hover{color:var(--paper-red)}
+.paper-article .mast-name{font-size:clamp(56px,8vw,96px)}
+.paper-article .paper-egret{width:min(200px,40vw)}
+.paper-body .prose{max-width:720px}
+.paper-side h2{font:20px var(--serif);letter-spacing:.06em;margin-bottom:10px}
+.paper-side .paper-index,.paper-side ol{margin:0}
+.paper-side .paper-no{font-size:17px}
+.paper-side .paper-index-title{font-size:16px}
+.paper-side li{list-style:none}
+.paper-side ol{padding:0}
+.paper-side ol li{border-top:1px solid var(--line);padding:9px 0}
+.paper-side ol a{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:baseline}
+.paper-side .paper-index-meta{grid-column:2;font-size:12px}
+.paper-toc a{font:15px/1.6 var(--serif);color:var(--dim)}
+.paper-toc a span{color:var(--paper-red);margin-right:2px}
+.paper-toc a:hover{color:var(--paper-red)}
+.paper-empty{font:16px/1.9 var(--serif);color:var(--dim);padding:14px 2px 4px;border-top:1px solid var(--line)}
+.paper-back{margin-top:44px;border-top:1px solid var(--ink);padding-top:18px;font:17px var(--serif)}
+.paper-back a{color:var(--paper-red)}
+.paper-notfound{padding:56px 0 30px;text-align:center}
+.paper-notfound h1{font:400 clamp(36px,5vw,60px)/1.2 var(--serif);margin-bottom:18px}
+.paper-notfound p{font:17px/1.9 var(--serif);color:var(--dim)}
+.paper-notfound a{color:var(--paper-red)}
