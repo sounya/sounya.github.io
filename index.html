@@ -73,6 +73,11 @@ a{color:inherit;text-decoration:none}a:hover{color:var(--accent)}
 .guest button:disabled{opacity:.5;cursor:default}
 .guest-status{margin:0;color:var(--muted);font-size:15px;min-height:1.5em}
 .guest .honey{display:none}
+
+.poster{cursor:pointer}
+.ripple{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border:1.5px solid var(--accent);border-radius:50%;pointer-events:none;animation:ripple 1.4s ease-out forwards}
+@keyframes ripple{from{transform:scale(1);opacity:.85}to{transform:scale(16);opacity:0}}
+@media (prefers-reduced-motion:reduce){.ripple{display:none}}
 </style></head><body><section class="cover">
 <div class="cover-left">
 <div class="cover-top">第 003 期 · 不定期出刊</div>
@@ -98,4 +103,7 @@ addEventListener('hashchange',route);route();
 const gf=document.getElementById('guest-form');
 gf.addEventListener('submit',async e=>{e.preventDefault();const st=document.getElementById('guest-status');const btn=gf.querySelector('button');btn.disabled=true;st.textContent='寄出中…';
 try{const r=await fetch('https://formsubmit.co/ajax/skyxp0522@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:gf.name.value||'（没留名字）',message:gf.message.value,contact:gf.contact.value||'（没留联系方式）',_honey:gf._honey.value,_subject:'Yan 网站留言'})});
-if(!r.ok)throw 0;gf.reset();st.textContent='收到了，谢谢。'}catch{st.textContent='没寄出去，再试一次。'}btn.disabled=false});</script></body></html>
+if(!r.ok)throw 0;gf.reset();st.textContent='收到了，谢谢。'}catch{st.textContent='没寄出去，再试一次。'}btn.disabled=false});
+const poster=document.querySelector('.poster');let lastRipple=0;
+function ripple(e){const now=Date.now();if(e.type==='pointermove'&&now-lastRipple<450)return;lastRipple=now;const r=poster.getBoundingClientRect();const d=document.createElement('span');d.className='ripple';d.style.left=(e.clientX-r.left)+'px';d.style.top=(e.clientY-r.top)+'px';poster.appendChild(d);setTimeout(()=>d.remove(),1400)}
+poster.addEventListener('click',ripple);poster.addEventListener('pointermove',ripple);</script></body></html>

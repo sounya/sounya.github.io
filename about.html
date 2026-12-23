@@ -73,5 +73,10 @@ a{color:inherit;text-decoration:none}a:hover{color:var(--accent)}
 .guest button:disabled{opacity:.5;cursor:default}
 .guest-status{margin:0;color:var(--muted);font-size:15px;min-height:1.5em}
 .guest .honey{display:none}
+
+.poster{cursor:pointer}
+.ripple{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border:1.5px solid var(--accent);border-radius:50%;pointer-events:none;animation:ripple 1.4s ease-out forwards}
+@keyframes ripple{from{transform:scale(1);opacity:.85}to{transform:scale(16);opacity:0}}
+@media (prefers-reduced-motion:reduce){.ripple{display:none}}
 </style></head><body><div class="topbar"><a class="tb-brand" href="index.html"><b>Yan</b></a><nav><a href="index.html#research" data-nav="research">研究<small>Research</small></a><a href="index.html#reading" data-nav="reading">读书<small>Reading</small></a><a href="index.html#life" data-nav="life">人生<small>Life</small></a><a href="index.html#contact" data-nav="contact">联系<small>Contact</small></a></nav><a class="tb-close" href="index.html" aria-label="回封面">×</a></div><main class="pbody article"><h1>关于这个人</h1><div class="prose prose-left"><p>我是 Yan。</p><p>保持独立的思考、探索未知的热情、把想法变成现实的快乐。</p><p>站点：sounya.github.io。GitHub：<a href="https://github.com/sounya">sounya</a>。</p></div><footer class="pfoot"><a href="index.html">← back to cover · 回封面</a></footer></main>
 <script></script></body></html>
