@@ -623,3 +623,8 @@ body.inside::before{content:"";position:fixed;left:0;top:0;width:100%;height:2px
 .paper-notfound h1{font:400 clamp(36px,5vw,60px)/1.2 var(--serif);margin-bottom:18px}
 .paper-notfound p{font:17px/1.9 var(--serif);color:var(--dim)}
 .paper-notfound a{color:var(--paper-red)}
+.paper-front{border-right:0;padding-right:0;margin-top:34px}
+.paper-list{margin-top:8px}
+.paper-list-main{display:block}
+.paper-list-caption{display:block;font:15px/1.7 var(--serif);color:var(--dim);margin-top:4px}
+.paper-list a:hover .paper-index-title{color:var(--paper-red)}
